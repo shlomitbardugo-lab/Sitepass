@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1F5FD6">
 <title>פורטפוליו Sitepass</title>
 <meta name="claude:search" content="דף פורטפוליו בעברית לפרויקט גמר באוטומציה: תהליך פתיחת ספק לסליקה באינטרנט בשני ערוצים, טופס מקוון ודף נחיתה. מבנה מקרה בוחן עם פרקים ממוספרים: הבעיה, הפתרון, ארכיטקטורה, תוצרים, תקלות, אחריות וקישורים. עיצוב כחול-לבן עם תרשים זרימה בראש הדף.">
 <meta name="description" content="פרויקט הגמר של שלומית ברדוגו: אוטומציה לתהליך פתיחת ספק לסליקה באינטרנט.">
@@ -24,358 +23,376 @@
 <meta name="twitter:description" content="פרויקט הגמר של שלומית ברדוגו: אוטומציה לתהליך פתיחת ספק לסליקה באינטרנט.">
 <meta name="twitter:image" content="https://shlomitbardugo-lab.github.io/Sitepass/share-square.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F4F7FC,#0B1220);--card:light-dark(#FFFFFF,#141E33);--soft:light-dark(#EAF1FF,#16233F);--ink:light-dark(#0F1B33,#EAF0FB);--text:light-dark(#2B3A55,#D3DCEC);--mute:light-dark(#556178,#9FADC5);--line:light-dark(#E0E7F2,#27355A);--acc:#1F5FD6;--accx:light-dark(#1749A8,#7AA5FF);--btn:light-dark(#0F1B33,#1F5FD6);--fz:16px}
+/* VOICE: מקצועי ורגוע, כמו מוצר SaaS
+   IDEA: הפורטפוליו מתנהג כמו אפליקציה: תפריט צד ופרקים שנפתחים במקום
+   PICTURE: ריבועים מתהפכים, צילומי מסך וצופים
+   COLOUR and TYPE: כחול-סגול של Sitepass על רקע בהיר, Heebo
+   LAYOUT: תפריט בשמאל במחשב, שבבי פרקים בנייד */
+:root{color-scheme:light;--bg:#F6F8FC;--card:#fff;--ink:#0F1B33;--text:#2B3A55;--mute:#556178;--line:#DDE4F0;--blue:#1F5FD6;--deep:#1749A8;--purple:#5F3DC4;--soft:#EEF2FF;--softp:#F3F0FF;--side:#0F1B33;--fz:16px}
 *{box-sizing:border-box;min-width:0}
 html{font-size:var(--fz)}
-body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.65 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{color:var(--ink);text-wrap:balance}
-h1,h2{font-family:Rubik,Heebo,Arial,sans-serif;font-weight:700}
-.sw{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.sw div{max-width:1080px;margin:auto;padding:8px max(4vw,14px);display:flex;gap:6px;align-items:center}
-.sw .tag{min-height:44px;padding:0 18px;border-radius:22px;background:var(--btn);color:#fff;font:600 .94rem Heebo,sans-serif;display:inline-flex;align-items:center}
-.sw .a11y{margin-inline-start:auto;width:44px;height:44px;padding:0;border-radius:50%;background:#1a5fb4;border:0;color:#fff;display:grid;place-items:center;cursor:pointer}
-.wrap{max-width:1080px;margin:auto;padding:0 max(4vw,14px)}
-.hero{padding:44px 0 28px;display:grid;gap:28px;align-items:start}
-@media(min-width:860px){.hero{grid-template-columns:1fr 1.05fr}}
-.kick{margin:0;color:var(--accx);font-weight:700}
-.hero h1{margin:6px 0 10px;line-height:1}
-.hero h1 svg{display:block;height:clamp(64px,10vw,92px);width:auto;aspect-ratio:280/84}
-.lead{font-size:1.25rem;color:var(--ink);margin:0 0 16px;max-width:36ch}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.meta li{padding:5px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:.875rem}
-.meta li.todo{border-style:dashed;color:var(--mute)}
-.flow{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px}
-.flow ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.flow li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--soft);position:relative}
-.flow li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:33px;bottom:-12px;width:2px;height:14px;background:var(--acc)}
-.flow b{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--btn);color:#fff;font-size:1.1rem}
-.flow strong{display:block;color:var(--ink)}
-.flow span{font-size:.94rem;color:var(--mute)}
-.flow .fh{font-family:Heebo,sans-serif;font-weight:700;font-size:1rem;color:var(--accx);margin:4px 4px 10px}.flow ol+.fh{margin-top:18px}
-section.ch{padding:36px 0;border-top:1px solid var(--line);display:grid;gap:8px 32px}
-@media(min-width:860px){section.ch{grid-template-columns:220px minmax(0,1fr)}}
-.ch .no{color:var(--accx);font-weight:700;margin:0}
-.ch h2{font-size:clamp(1.6rem,3.4vw,2.1rem);line-height:1.1;margin:2px 0 0}
-.ch .body>p:first-child{margin-top:0}
-.ch .body p{max-width:68ch}
-.pull{font-size:1.25rem;color:var(--ink);border-inline-start:4px solid var(--acc);padding-inline-start:16px;margin:0 0 14px}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:1rem;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-th,td{text-align:start;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:var(--soft);color:var(--ink);font-weight:700}
-tr:last-child td{border-bottom:0}
-td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
-.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin:14px 0 6px}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
-.stats strong{display:block;font:700 1.6rem/1.1 Rubik,Heebo,sans-serif;color:var(--ink)}
-.stats span{font-size:.94rem;color:var(--mute)}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
-.shot{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;margin:0}
-.frame{aspect-ratio:16/10;margin:10px;border-radius:12px;border:1.5px dashed var(--line);background:repeating-linear-gradient(135deg,var(--soft) 0 10px,transparent 10px 20px);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:.875rem;padding:10px}
-img.frame{padding:0;border-style:solid;object-fit:contain;width:calc(100% - 20px);background:#fff}
-.shot h3{margin:4px 16px 2px;font-size:1.1rem}
-.shot p{margin:0 16px 14px;font-size:.94rem;color:var(--mute)}
-.shot small{margin:auto 16px 14px;color:var(--accx);font-weight:600;font-size:.8rem}
-.lessons{display:grid;gap:12px}
-.lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
-.lesson h3{margin:0 0 4px;font-size:1.1rem}
-.lesson p{margin:0}
-.lesson p+p{margin-top:6px;color:var(--mute)}
-.lesson.todo{border-style:dashed}
-.trio{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.trio div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
-.trio h3{margin:0 0 4px;font-size:1.05rem}
-.trio p{margin:0;font-size:.97rem}
-.links{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.links a,.links span{display:grid;gap:2px;padding:14px 18px;border-radius:18px;text-decoration:none;min-height:64px;align-content:center}
-.links a{background:var(--btn);color:#fff;transition:transform .15s}
-.links a:hover{transform:translateY(-2px)}
-.links b{font-weight:700}
-.links small{font-size:.85rem;opacity:.85;direction:ltr;text-align:end;overflow-wrap:anywhere;text-decoration:underline}
-.links span{border:1.5px dashed var(--line);color:var(--mute);font-weight:600}
-.ln{color:var(--accx);font-weight:600;text-underline-offset:3px}
-.meta a{color:var(--accx);font-weight:600;text-decoration:none}
-.shot .go,.mkc .go{margin:0 16px 14px;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--btn);color:#fff;font-weight:700;font-size:.92rem;text-decoration:none;align-self:flex-start}
-img.frame{cursor:zoom-in}
-video.frame.vid{padding:0;border-style:solid;width:calc(100% - 20px);aspect-ratio:16/9;object-fit:cover;background:#000;display:block}
-.shot img.frame[data-t="מסמך האפיון"],.shot img.frame[data-t="מייל ההצעה"],.shot img.frame[data-t="כלים ועלויות"]{object-fit:cover;object-position:top center}
-.shot img.frame[data-t="דף הנחיתה לבתי עסק"]{object-fit:cover;object-position:top center}
-.libshot img.frame{object-fit:cover;object-position:top right}
-.sec{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.sec a{flex:none;padding:8px 12px;border-radius:18px;color:var(--mute);text-decoration:none;font-weight:600;font-size:.9rem;min-height:40px;display:inline-flex;align-items:center}
-.sec a[aria-current=true]{background:var(--soft);color:var(--ink)}
-@media(max-width:700px){.sw .tag{display:none}}
-.mk{display:grid;gap:14px}
-.mkc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;display:grid;gap:4px 18px}
-@media(min-width:760px){.mkc{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
-.mkc img.frame{margin:0;width:100%;aspect-ratio:auto;max-height:360px;object-fit:contain;background:#F4F4F4}
-.mkc .tx{padding:6px 8px 8px}
-.mkc h4{margin:0 0 6px;font:700 1.1rem Rubik,Heebo,sans-serif;color:var(--ink)}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
-.pills li{padding:3px 10px;border-radius:12px;background:var(--soft);font-size:.82rem;color:var(--ink)}
-.pills li.on{background:#DDF3E4;color:#14532D}
-.mods{margin:0 0 8px;padding:0;list-style:none;counter-reset:m;display:grid;gap:4px}
-.mods li{counter-increment:m;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:.95rem}
-.mods li::before{content:counter(m);display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--btn);color:#fff;font-size:.8rem;font-weight:700}
-.mods .br{padding-inline-start:16px;border-inline-start:2px solid var(--acc);margin-inline-start:11px}
-.mkc img.chatimg{margin:12px 0 0;max-height:420px;width:auto;max-width:100%;border:1px solid var(--line)}
-.mkc .why{margin:0;font-size:.94rem;color:var(--mute)}
-.libtop{display:grid;gap:12px;margin:10px 0 6px}
-@media(min-width:760px){.libtop{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}}
-.libshot .frame{margin:10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
-.chips button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 .9rem Heebo,sans-serif;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
-.pls{display:grid;gap:8px;margin-top:6px}
-.pl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 16px}
-.pl summary{list-style:none;cursor:pointer;min-height:56px;padding:12px 0;display:grid;gap:2px;position:relative;padding-inline-end:40px}
-.pl summary::-webkit-details-marker{display:none}
-.pl summary::after{content:"+";position:absolute;inset-inline-end:0;top:50%;translate:0 -50%;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--accx);font-weight:700}
-.pl[open] summary::after{content:"−"}
-.pl .nm{font-weight:700;color:var(--ink)}
-.pl .pp{font-size:.94rem;color:var(--mute)}
-.pb{padding:0 0 14px}
-.pm{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.pm .pill{padding:3px 10px;border-radius:12px;background:var(--soft);font-size:.82rem;color:var(--ink)}
-.fx{margin:0 0 8px;font-size:.97rem}.fx b{color:var(--accx)}
-.pre{position:relative}
-.pb pre{margin:0;padding:12px 14px;padding-top:44px;border-radius:12px;background:var(--soft);white-space:pre-wrap;font:.97rem/1.7 Heebo,Arial,sans-serif;color:var(--text)}
-.cpb{position:absolute;top:6px;inset-inline-end:6px;min-height:34px;padding:0 12px;border-radius:17px;border:0;background:var(--btn);color:#fff;font:600 .85rem Heebo,sans-serif;cursor:pointer}
-.ag{margin-bottom:10px}
-.pb pre{max-height:520px;overflow:auto}
-.tiles{display:grid;grid-auto-flow:dense;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr));margin-top:10px}
-.tile{position:relative;height:132px;padding:0;border:0;background:none;cursor:pointer;perspective:800px;font:inherit;text-align:start;border-radius:14px}
-.tin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.tile[aria-expanded=true] .tin{transform:rotateX(180deg)}
-.tile[aria-expanded=true]{grid-column:span 2}
-.tf,.tbk{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:11px;display:flex;flex-direction:column}
-.tf{background:var(--tb);border:1px solid color-mix(in srgb,var(--fg) 16%,transparent);gap:5px;justify-content:flex-end;transition:box-shadow .2s,border-color .2s}
-.tf svg{position:absolute;top:11px;inset-inline-start:11px;width:22px;height:22px;fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
-.tf b{color:#1E2A4A;font-size:.88rem;font-weight:600;line-height:1.25}
-.tf small{align-self:flex-start;padding:1px 8px;border-radius:9px;background:color-mix(in srgb,var(--fg) 14%,transparent);color:var(--fg);font-size:.7rem;font-weight:700}
-.tbt{display:block;font-size:.76rem;margin-bottom:3px;opacity:.8}
-.tbk{background:linear-gradient(160deg,var(--fg),color-mix(in srgb,var(--fg) 70%,#A5B4FC));color:#fff;transform:rotateX(180deg);font-size:.76rem;line-height:1.45;overflow:auto}
-.tile:hover .tf{box-shadow:0 6px 16px -10px var(--fg);border-color:color-mix(in srgb,var(--fg) 35%,transparent)}
-.tile:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
-:root.a-contrast .tf{background:#000;border-color:#fff}:root.a-contrast .tf b{color:#fff}
-.dvt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.dvt button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 .88rem Heebo,sans-serif;cursor:pointer}
-.dvt button[aria-selected=true]{background:#5F3DC4;border-color:#5F3DC4;color:#fff}
-.dvk figure{flex:0 0 auto;width:min(100%,380px);margin-inline-end:12px}
-.dk.dvk figure img{aspect-ratio:auto;height:auto;width:100%;object-fit:fill;border-radius:8px;box-shadow:0 6px 18px -10px rgba(15,27,51,.4)}
-.dvk{scroll-snap-type:x mandatory;padding:4px 2px 10px}
-.rsp{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
-.rsp .tile{height:178px}
-.rsp .tile[aria-expanded=true]{grid-column:auto}
-.rsp .tf b{font-size:1.05rem}
-.rsp .tf svg{width:28px;height:28px}
-.rsp .tbk{font-size:.82rem;line-height:1.55;padding:13px}
-.deck{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px}
-.dk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;scrollbar-width:none;outline-offset:3px}
-.dk::-webkit-scrollbar{display:none}
-.dk figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center}
-.dk img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;border-radius:12px;border:1px solid var(--line);cursor:zoom-in}
-.dkc{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 6px}
-.dkc button{width:44px;height:44px;border-radius:50%;border:0;background:var(--btn);color:#fff;font-size:1.2rem;cursor:pointer}
-.dkc button:disabled{opacity:.35;cursor:default}
-.dkc span{font-weight:600;color:var(--ink);min-width:16ch;text-align:center}
-.dkt{display:flex;gap:6px;overflow-x:auto;padding:4px 2px}
-.dkt button{flex:none;width:92px;padding:0;border:2px solid transparent;border-radius:8px;background:none;cursor:pointer;opacity:.6}
-.dkt button[aria-selected=true]{border-color:var(--acc);opacity:1}
-.dkt img{display:block;width:100%;border-radius:6px}
-.lb{position:fixed;inset:0;z-index:30;background:rgba(5,10,20,.86);display:grid;place-items:center;padding:56px 16px 16px}
-.lb img{max-width:min(1100px,100%);max-height:calc(100vh - 80px);border-radius:12px;background:#fff}
-.lb button{position:absolute;top:10px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0F1B33;font-size:1.4rem;cursor:pointer}
-.lb p{position:absolute;top:18px;inset-inline-start:16px;margin:0;color:#fff;font-weight:700}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-.lib{font-size:1.3rem;margin:28px 0 4px}
-.note{font-size:.875rem;color:var(--mute)}
-.todo-t{color:var(--mute);font-style:normal;border-bottom:1px dashed var(--mute)}
-footer{padding:28px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:.875rem}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--ink);margin:0;text-wrap:balance}
+a{color:var(--deep)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 [hidden]{display:none!important}
-button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.ap{position:fixed;top:12px;inset-inline-end:12px;z-index:20;width:min(360px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 20px 50px -10px rgba(0,0,0,.35)}
-.ap .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.ap h2{font-size:1.15rem;margin:0}
-.ap .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:1.3rem;cursor:pointer}
-.ap .sz{display:flex;gap:8px;margin-bottom:10px}
-.ap .sz button,.ap .opts button,.ap .rs{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:600 .9rem Heebo,sans-serif;cursor:pointer}
-.ap .sz button{flex:1}
-.ap .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ap .opts button[aria-pressed=true]{background:#1a5fb4;border-color:#1a5fb4;color:#fff}
-.ap .rs{width:100%;margin-top:10px;background:none}
-:root.a-contrast{--bg:#000;--card:#000;--soft:#000;--ink:#fff;--text:#fff;--mute:#fff;--line:#fff;--accx:#9fd3e3}
-:root.a-light{color-scheme:light}
-:root.a-gray body>*{filter:grayscale(1)}
-:root.a-font body,:root.a-font button{font-family:Arial,Helvetica,sans-serif!important}
-:root.a-space body{letter-spacing:.04em;word-spacing:.12em;line-height:1.9}
-:root.a-links a{text-decoration:underline!important;outline:2px solid var(--acc)}
-:root.a-heads h1,:root.a-heads h2,:root.a-heads h3{outline:2px dashed var(--acc);outline-offset:3px}
-:root.a-focus :focus{outline:4px solid var(--acc)!important;outline-offset:3px}
-:root.a-still *{animation:none!important;transition:none!important}
-@media(max-width:600px){body{font-size:1rem}table,tbody,tr,td{display:block}thead{display:none}tr{padding:12px 14px;border-bottom:1px solid var(--line)}tr:last-child{border-bottom:0}td{border:0;padding:2px 0}td:first-child{white-space:normal;font-size:1.05rem}td:nth-child(2){color:var(--accx);font-weight:600}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<nav class="sw" aria-label="תצוגה"><div>
-  <span class="tag">Sitepass</span>
-  <nav class="sec" id="sec" aria-label="פרקים"><a href="#s1">הבעיה</a><a href="#s2">הפתרון</a><a href="#s3">הארכיטקטורה</a><a href="#s4">מה בניתי</a><a href="#s5">תקלות</a><a href="#s6">אחריות</a><a href="#s7">קישורים</a><a href="#s8">מה הייתי משנה</a></nav>
-  <button class="a11y" id="aOpen" aria-label="הגדרות נגישות" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M19 9.5l-5 .8V14l2.6 6.2-1.8.8L12 15h-.1l-2.7 6-1.8-.8L10 14v-3.7l-5-.8.3-1.9 6.7 1 6.7-1z"/></svg></button>
-</div></nav>
+<a href="#main" class="skip">דילוג לתוכן</a>
+<style>
+.skip{position:absolute;inset-inline-start:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:50}.skip:focus{inset-inline-start:8px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 260px;grid-template-areas:"main side";min-height:100vh;transition:grid-template-columns .2s}
+.side{grid-area:side;position:sticky;top:0;height:100vh;background:#F8F7FC;border-inline-start:1px solid #E7E5F1;color:#2E3248;padding:14px 10px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;overflow-x:hidden}
+.shd{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 4px 10px}
+.brand{display:flex;align-items:center;gap:9px;padding:4px;border-radius:8px;text-decoration:none;color:var(--ink);min-width:0}
+.brand b{font-weight:800;font-size:1.12rem;direction:ltr;white-space:nowrap}.brand b span{color:var(--purple)}
+.ib{width:34px;height:34px;flex:none;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:#6B6F85;cursor:pointer}
+.ib:hover{background:#ECEAF5;color:var(--ink)}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sl{margin:12px 10px 4px;font-size:.72rem;font-weight:600;color:#8A8DA3;white-space:nowrap}
+.nav,.qk{display:flex;flex-direction:column;gap:1px}
+.nav a,.qk a{position:relative;display:flex;align-items:center;gap:10px;min-height:38px;padding:0 10px;border-radius:8px;color:#3A3F55;text-decoration:none;font-size:.92rem;white-space:nowrap}
+.nav a svg,.qk a svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:#73778E}
+.nav a .n{margin-inline-start:auto;font-size:.72rem;color:#9396AB}
+.qk a .ex{margin-inline-start:auto;font-size:.8rem;color:#9396AB;opacity:0;transition:opacity .15s}
+.nav a:hover,.qk a:hover{background:#EEECF6;color:var(--ink)}.qk a:hover .ex{opacity:1}
+.nav a[aria-current=page]{background:#E9E4FB;color:#33228A;font-weight:600}
+.nav a[aria-current=page] svg{color:var(--purple)}.nav a[aria-current=page] .n{color:var(--purple)}
+.who{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 8px;border-top:1px solid #E7E5F1;font-size:.86rem;line-height:1.35;color:var(--ink)}
+.av{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#5F3DC4,#1F5FD6);color:#fff;font-weight:700;font-size:.8rem}
+.who .nm{flex:1;min-width:0}.who .nm span{display:block;font-size:.75rem;color:#8A8DA3}
+.a11yb{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:linear-gradient(135deg,#5F3DC4,#1F5FD6);color:#fff;display:grid;place-items:center;cursor:pointer}
+.who .a11yb{width:34px;height:34px;border-radius:8px;background:transparent;color:#6B6F85}.who .a11yb:hover{background:#ECEAF5;color:var(--ink)}
+.app.mini{grid-template-columns:minmax(0,1fr) 64px}
+.app.mini .brand b,.app.mini .sl,.app.mini .nav a>span,.app.mini .qk a>span,.app.mini .who .nm{display:none}
+.app.mini .shd{flex-direction:column;padding-inline:0}
+.app.mini .nav a,.app.mini .qk a{justify-content:center;padding:0}
+.app.mini .who{flex-direction:column;padding-inline:0}
+.app.mini .ib.col svg{transform:scaleX(-1)}
+main{grid-area:main;padding:28px clamp(16px,3vw,40px) 40px}
+.top{display:none}
+.vh{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.vh .k{margin:0 0 2px;font-size:.88rem;color:var(--mute)}
+.vh h1{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:800;line-height:1.1}
+.pn{display:flex;gap:8px}
+.pn a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-size:.9rem;white-space:nowrap}
+.pn a.nx{background:var(--ink);border-color:var(--ink);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.lead{font-size:1.1rem;color:var(--ink)}
+.note{font-size:.85rem;color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{min-height:38px;padding:0 16px;border-radius:19px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:500;font-size:.9rem;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:#fff}
+.sub{font-size:1.15rem;margin:26px 0 10px}
+@media(max-width:900px){
+ .app{display:block}.side{display:none}
+ .top{display:flex;flex-direction:column;gap:10px;position:sticky;top:0;z-index:10;background:linear-gradient(90deg,#FFFFFF,#EEF1FF 55%,#EDE7FF);border-bottom:1px solid #E1E3F7;color:var(--ink);padding:12px 14px 12px}
+ .top .row{display:flex;align-items:center;justify-content:space-between}
+ .tchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+ .tchips::-webkit-scrollbar{display:none}
+ .tchips a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:18px;border:1px solid #D9DCF3;background:#fff;color:#33405E;text-decoration:none;font-size:.85rem}
+ .tchips a[aria-current=page]{background:linear-gradient(90deg,#5F3DC4,#1F5FD6);border-color:transparent;color:#fff;font-weight:700}
+ main{padding:18px 14px 30px}
+ .vh .pn{display:none}
+ .mpn{display:flex!important}
+}
+.mpn{display:none;gap:8px;margin-top:22px}.mpn a{flex:1;justify-content:center}
+</style>
 
-<main>
-<div class="wrap">
-  <header class="hero">
-    <div>
-      <p class="kick">פורטפוליו · פרויקט הגמר בקורס מיישמי AI ואוטומציה</p>
-      <h1><svg width="280" height="84" style="direction:ltr" viewBox="0 0 280 84" role="img" aria-label="Sitepass · פתיחת ספק לסליקה באינטרנט" xmlns="http://www.w3.org/2000/svg" dir="ltr"><g transform="translate(6,14)" fill="none" stroke="#1F5FD6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.25" y="1.25" width="53.5" height="53.5" rx="15" fill="var(--soft)" stroke-width="2.5"/><line x1="1.25" y1="19" x2="54.75" y2="19" stroke-width="2"/><circle cx="13" cy="10.2" r="1.7" fill="#1F5FD6" stroke="none"/><circle cx="20" cy="10.2" r="1.7" fill="#1F5FD6" stroke="none"/><path d="M17 37 L25 45 L40 29" stroke-width="3.5"/></g><text x="78" y="54" text-anchor="start" direction="ltr" font-family="Heebo, Arial, sans-serif" font-size="40" font-weight="600" letter-spacing="-0.8" fill="var(--ink)">Site<tspan fill="#1F5FD6">pass</tspan></text></svg></h1>
-      <p class="lead">בקשה לפתיחת ספק אינטרנט מגיעה עם כל הפרטים, האתר נבדק בסיוע בינה מלאכותית, והרפרנט מחליט ומעביר את התיק לתפעול.</p>
-      <ul class="meta"><li>שלומית ברדוגו</li><li class="todo">[תקופת הפרויקט]</li><li>פרויקט הגמר בקורס</li><li><a href="https://shlomitbardugo-lab.github.io/Sitepass/" target="_blank" rel="noopener">דף הנחיתה ↗</a></li><li><a href="https://interface-compare-app.lovable.app/" target="_blank" rel="noopener">האפליקציה ↗</a></li><li><a href="https://t.me/sitepass78_bot" target="_blank" rel="noopener">בוט הטלגרם ↗</a></li></ul>
+<div class="app">
+<aside class="side" aria-label="תפריט">
+  <div class="shd"><a class="brand" href="#overview" aria-label="Sitepass, סקירה" title="Sitepass"><svg width="30" height="30" viewBox="0 0 56 56" aria-hidden="true"><rect x="2" y="2" width="52" height="52" rx="15" fill="#1F5FD6"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="32" height="32" rx="8"/><line x1="12" y1="21" x2="44" y2="21"/><path d="M21 33l5 5 9-10"/></g></svg><b>Site<span>pass</span></b></a><button class="ib col" id="col" aria-label="כיווץ התפריט" aria-expanded="true" title="כיווץ התפריט"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg></button></div>
+  <p class="sl">פרקים</p>
+  <nav class="nav" id="nav" aria-label="פרקים"></nav>
+  <p class="sl">באוויר</p>
+  <div class="qk">
+    <a href="https://shlomitbardugo-lab.github.io/Sitepass/" target="_blank" rel="noopener" title="דף הנחיתה"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>דף הנחיתה</span><span class="ex" aria-hidden="true">↗</span></a>
+    <a href="https://interface-compare-app.lovable.app/" target="_blank" rel="noopener" title="האפליקציה"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16"/></svg><span>האפליקציה</span><span class="ex" aria-hidden="true">↗</span></a>
+    <a href="https://t.me/sitepass78_bot" target="_blank" rel="noopener" title="בוט הטלגרם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l4-4"/></svg><span>בוט הטלגרם</span><span class="ex" aria-hidden="true">↗</span></a>
+  </div>
+  <div class="who"><span class="av" aria-hidden="true">שב</span><div class="nm">שלומית ברדוגו<span>פרויקט גמר באוטומציה ו-AI</span></div><button class="a11yb" title="הגדרות נגישות" data-a11y aria-label="הגדרות נגישות"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M19 9.5l-5 .8V14l2.6 6.2-1.8.8L12 15h-.1l-2.7 6-1.8-.8L10 14v-3.7l-5-.8.3-1.9 6.7 1 6.7-1z"/></svg></button></div>
+</aside>
+
+<main id="main" tabindex="-1">
+  <div class="top">
+    <div class="row"><a class="brand" href="#overview" aria-label="Sitepass, סקירה" style="padding:0"><svg width="28" height="28" viewBox="0 0 56 56" aria-hidden="true"><rect x="2" y="2" width="52" height="52" rx="15" fill="#1F5FD6"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="32" height="32" rx="8"/><line x1="12" y1="21" x2="44" y2="21"/><path d="M21 33l5 5 9-10"/></g></svg><b>Site<span>pass</span></b></a><button class="a11yb" data-a11y aria-label="הגדרות נגישות"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M19 9.5l-5 .8V14l2.6 6.2-1.8.8L12 15h-.1l-2.7 6-1.8-.8L10 14v-3.7l-5-.8.3-1.9 6.7 1 6.7-1z"/></svg></button></div>
+    <nav class="tchips" id="tchips" aria-label="פרקים"></nav>
+  </div>
+
+<!-- 1. סקירה -->
+<style>
+.ov{display:grid;gap:14px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.hero{border-radius:24px;padding:clamp(22px,3vw,34px);background:linear-gradient(150deg,#1F5FD6,#3B2A9E);color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:18px}
+.hero svg.w{position:absolute;inset-inline-end:-40px;bottom:-30px;width:440px;opacity:.22}
+.hero .tag{align-self:flex-start;font-size:.8rem;font-weight:500;padding:4px 12px;border-radius:12px;background:rgba(255,255,255,.16)}
+.hero h2{color:#fff;font-size:clamp(1.7rem,3.2vw,2.5rem);font-weight:800;line-height:1.12}
+.hero p{margin:0;color:rgba(255,255,255,.88);font-size:1.05rem;max-width:44ch}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative}
+.st div{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.12)}
+.st b{display:block;font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:800;white-space:nowrap}
+.st span{font-size:.8rem;color:rgba(255,255,255,.82)}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.jump a{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:96px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.jump a:hover{transform:translateY(-2px);box-shadow:0 10px 20px -14px rgba(31,95,214,.7)}
+.jump a svg{width:22px;height:22px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.jump a:nth-child(even) svg{stroke:var(--purple)}
+.jump b{font-size:.98rem}.jump small{display:block;color:var(--mute);font-size:.78rem}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.flow h3{font-size:.95rem;color:var(--deep);margin-bottom:10px}
+.flow ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:f}
+.flow li{counter-increment:f;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:.88rem;line-height:1.45}
+.flow li::before{content:counter(f);display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--soft);color:var(--deep);font-weight:700;font-size:.82rem}
+.flow li b{display:block;color:var(--ink);font-size:.92rem}
+@media(max-width:1100px){.ov{grid-template-columns:1fr}.flow{grid-template-columns:1fr}}
+@media(max-width:520px){.st{grid-template-columns:1fr}.st div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}}
+</style>
+<section class="view" id="v-overview" aria-labelledby="h-overview">
+  <div class="vh"><div><p class="k">פורטפוליו · פרויקט גמר</p><h1 id="h-overview">סקירה</h1></div><div class="pn" data-pn></div></div>
+  <div class="ov">
+    <div class="hero">
+      <svg class="w" viewBox="0 0 420 260" aria-hidden="true"><path d="M0 200C100 120 200 260 420 140" fill="none" stroke="#fff" stroke-width="2"/><path d="M0 230C120 150 220 280 420 170" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M0 170C90 90 230 230 420 110" fill="none" stroke="#fff"/></svg>
+      <span class="tag">שלומית ברדוגו · פרויקט גמר באוטומציה ו-AI</span>
+      <h2>אוטומציה לפתיחת ספק<br>לסליקה באינטרנט</h2>
+      <p>בקשה לפתיחת ספק אינטרנט מגיעה עם כל הפרטים, האתר נבדק בסיוע בינה מלאכותית, והרפרנט מחליט ומעביר את התיק לתפעול.</p>
+      <div class="st">
+        <div><b>9 ← 30</b><span>פניות ב-8 שעות, יעד לפיילוט</span></div>
+        <div><b>2 ימי עסקים</b><span>מענה לפנייה מדף הנחיתה</span></div>
+        <div><b>2 ערוצים</b><span>טופס מתל ודף נחיתה</span></div>
+      </div>
     </div>
-    <div class="flow">
-      <h2 class="fh">ערוץ א: טופס המתל</h2>
-      <ol aria-label="איך טופס המתל עובד">
-        <li><b>1</b><div><strong>המתל שולח בקשה</strong><span>בוחר סוג בקשה (גיוס, הסבה או ל' נוסף) וממלא את פרטי בית העסק</span></div></li>
-        <li><b>2</b><div><strong>הטופס בודק לפני שליחה</strong><span>שדות חובה, תקינות, ובקשה פתוחה קיימת לאותה כתובת אתר</span></div></li>
-        <li><b>3</b><div><strong>מספר בקשה מיידי</strong><span>הפנייה נשמרת במערכת הניהול ב-Lovable וב-Google Sheets</span></div></li>
-      </ol>
-      <h2 class="fh">ערוץ ב: דף נחיתה לבתי עסק</h2>
-      <ol aria-label="איך דף הנחיתה עובד">
-        <li><b>1</b><div><strong>בית העסק בודק את האתר שלו</strong><span>מסמן אילו מארבעת הפרמטרים קיימים באתר</span></div></li>
-        <li><b>2</b><div><strong>משאיר פרטים</strong><span>הפרטים נשמרים בגיליון ייעודי, נפרד מפניות המתל</span></div></li>
-        <li><b>3</b><div><strong>הרפרנט חוזר אליו</strong><span>תוך 2 ימי עסקים, בכתובת המייל שנמסרה</span></div></li>
-      </ol>
-      <h2 class="fh">משותף לשני הערוצים: בדיקה וסיום</h2>
-      <ol aria-label="איך מתבצעים הבדיקה והסיום">
-        <li><b>1</b><div><strong>קובץ פניות יומי</strong><span>קובץ אקסל מאוחד מגיע לרפרנט כל בוקר ב-07:00, לא כולל שישי ושבת</span></div></li>
-        <li><b>2</b><div><strong>סוכן AI בודק את האתר</strong><span>מול כללי העבודה. התוצאה היא המלצה, והרפרנט מאשר או דוחה</span></div></li>
-        <li><b>3</b><div><strong>העברה לתפעול וחיווי</strong><span>המתל מקבל מייל עם מספר הבקשה ומספר הספק</span></div></li>
-      </ol>
-    </div>
-  </header>
+    <div class="jump" id="jump" aria-label="פרקי הפורטפוליו"></div>
+  </div>
+  <div class="flow">
+    <div class="card"><h3>ערוץ א: טופס המתל</h3><ol><li><span><b>המתל שולח בקשה</b>סוג בקשה ופרטי בית העסק</span></li><li><span><b>הטופס בודק לפני שליחה</b>שדות חובה, תקינות ובקשה פתוחה קיימת</span></li><li><span><b>מספר בקשה מיידי</b>נשמר ב-Lovable וב-Google Sheets</span></li></ol></div>
+    <div class="card"><h3>ערוץ ב: דף נחיתה לבתי עסק</h3><ol><li><span><b>בית העסק בודק את האתר</b>מסמן אילו מארבעת הפרמטרים קיימים</span></li><li><span><b>משאיר פרטים</b>נשמרים בגיליון ייעודי, ומייל אישור יוצא</span></li><li><span><b>הרפרנט חוזר אליו</b>תוך 2 ימי עסקים</span></li></ol></div>
+    <div class="card"><h3>משותף: בדיקה וסיום</h3><ol><li><span><b>קובץ פניות יומי</b>כל בוקר ב-07:00, לא כולל שישי ושבת</span></li><li><span><b>Gemini בודק את האתר</b>המלצה בלבד, הרפרנט מאשר או דוחה</span></li><li><span><b>העברה לתפעול וחיווי</b>מייל למתל עם מספר בקשה וספק</span></li></ol></div>
+  </div>
+</section>
 
-  <section class="ch" id="s1" aria-labelledby="h1x"><p class="no">01</p><div class="body"><h2 id="h1x">הבעיה</h2>
-    <p class="pull">פניות לפתיחת ספק לסליקה באינטרנט מגיעות במייל, לרוב חסרות, ומטופלות ידנית.</p>
-    <p>כשחסרים פרטים, רפרנט האינטרנט פונה למתל כדי להשלים אותם. בדיקת האתר מול כללי העבודה נעשית ידנית, והעבודה בטפסים ידניים מקשה על מעקב, מדידה ובקרה. בנוסף, אין ערוץ שבו בית עסק יכול לפנות באופן עצמאי.</p>
-    <div class="stats">
-      <div><strong>9 פניות</strong><span>מטופלות ב-8 שעות עבודה במצב הקיים</span></div>
-      <div><strong>בדיקה ידנית</strong><span>של כל אתר, לפי כללי העבודה</span></div>
-      <div><strong>ערוץ אחד</strong><span>פניות רק דרך המתל, במייל</span></div>
-    </div>
-  </div></section>
+<!-- 2. הבעיה והפתרון -->
+<style>
+.ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ps .card{display:flex;flex-direction:column;gap:12px;padding:24px}
+.ps .lbl{align-self:flex-start;font-size:.78rem;font-weight:700;padding:3px 12px;border-radius:10px}
+.ps h2{font-size:1.45rem;line-height:1.3}
+.ps p{margin:0}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto}
+.kp div{padding:12px;border-radius:14px}
+.kp b{display:block;font-size:1.15rem;font-weight:800;color:var(--ink)}
+.kp span{font-size:.78rem;color:var(--mute)}
+@media(max-width:900px){.ps{grid-template-columns:1fr}}
+@media(max-width:480px){.kp{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-problem" aria-labelledby="h-problem" hidden>
+  <div class="vh"><div><p class="k" data-k></p><h1 id="h-problem">הבעיה והפתרון</h1></div><div class="pn" data-pn></div></div>
+  <div class="ps">
+    <article class="card" style="border-top:4px solid var(--purple)">
+      <span class="lbl" style="background:var(--softp);color:var(--purple)">הבעיה</span>
+      <h2>פניות לפתיחת ספק לסליקה באינטרנט מגיעות במייל, לרוב חסרות, ומטופלות ידנית.</h2>
+      <p>כשחסרים פרטים, רפרנט האינטרנט פונה למתל כדי להשלים אותם. בדיקת האתר מול כללי העבודה נעשית ידנית, והעבודה בטפסים ידניים מקשה על מעקב, מדידה ובקרה. בנוסף, אין ערוץ שבו בית עסק יכול לפנות באופן עצמאי.</p>
+      <div class="kp"><div style="background:var(--softp)"><b>9 פניות</b><span>ב-8 שעות במצב הקיים</span></div><div style="background:var(--softp)"><b>ידנית</b><span>בדיקת כל אתר</span></div><div style="background:var(--softp)"><b>ערוץ אחד</b><span>רק דרך המתל, במייל</span></div></div>
+    </article>
+    <article class="card" style="border-top:4px solid var(--blue)">
+      <span class="lbl" style="background:var(--soft);color:var(--deep)">הפתרון</span>
+      <h2>טופס מקוון למתל, דף נחיתה לבית עסק, ריכוז פניות יומי ובדיקת אתר בסיוע בינה מלאכותית.</h2>
+      <p>שני הערוצים נשמרים במערכת ניהול אחת, שבה הרפרנט רואה את הפניות ומעדכן סטטוס. Gemini בודק את האתר, וההחלטה נשארת אצל הרפרנט. כל בקשה מסתיימת באחד משלושה מצבים: העברה לתפעול, סגירה בשל אתר שלא אושר, או סגירה בשל היעדר שיתוף פעולה.</p>
+      <div class="kp"><div style="background:var(--soft)"><b>30 פניות</b><span>ב-8 שעות, יעד לפיילוט</span></div><div style="background:var(--soft)"><b>2 ימי עסקים</b><span>מענה בדף הנחיתה</span></div><div style="background:var(--soft)"><b>7 סטטוסים</b><span>לכל בקשה</span></div></div>
+      <p class="note">היעד מתייחס לקבלת הפנייה, בדיקת האתר, יצירת קשר ראשוני ועדכון סטטוס. הוא אינו תוצאה מוכחת.</p>
+    </article>
+  </div>
+</section>
 
-  <section class="ch" id="s2" aria-labelledby="h2x"><p class="no">02</p><div class="body"><h2 id="h2x">הפתרון</h2>
-    <p class="pull">טופס מקוון למתל עם שדות חובה ומספר בקשה, דף נחיתה שבו בית עסק פונה בעצמו, ריכוז פניות יומי ובדיקת אתר בסיוע בינה מלאכותית.</p>
-    <p>שני הערוצים נשמרים במערכת ניהול אחת, שבה הרפרנט רואה את הפניות ומעדכן סטטוס. בדיקת האתר מתבצעת בסוכן בינה מלאכותית, אבל ההחלטה נשארת אצל הרפרנט: הוא מאשר או דוחה את ההמלצה, וההחלטה נרשמת בתיעוד הבקשה. כל בקשה מסתיימת באחד משלושה מצבים: העברה לתפעול, סגירה בשל אתר שלא אושר, או סגירה בשל היעדר שיתוף פעולה.</p>
-    <div class="stats">
-      <div><strong>30 פניות</strong><span>ב-8 שעות עבודה. יעד, טעון אימות בפיילוט</span></div>
-      <div><strong>2 ימי עסקים</strong><span>זמן טיפול בפנייה מדף הנחיתה</span></div>
-      <div><strong>7 סטטוסים</strong><span>לכל בקשה סטטוס אחד בכל רגע נתון</span></div>
-    </div>
-    <p class="note">היעד מתייחס לקבלת הפנייה, בדיקת האתר, יצירת קשר ראשוני ועדכון סטטוס, ולא לכל התהליך. הוא אינו תוצאה מוכחת.</p>
-  </div></section>
+<!-- 3. ארכיטקטורה -->
+<style>
+.tiles{display:grid;grid-auto-flow:dense;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+.tile{position:relative;height:150px;padding:0;border:0;background:none;cursor:pointer;perspective:800px;font:inherit;text-align:start;border-radius:16px}
+.tin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tile[aria-expanded=true] .tin{transform:rotateX(180deg)}
+.tile[aria-expanded=true]{grid-column:span 2}
+.tf,.tbk{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:13px;display:flex;flex-direction:column}
+.tf{background:var(--tb);border:1px solid color-mix(in srgb,var(--fg) 16%,transparent);gap:5px;justify-content:flex-end;transition:box-shadow .2s}
+.tf svg{position:absolute;top:13px;inset-inline-start:13px;width:24px;height:24px;fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tf b{color:#1E2A4A;font-size:.95rem;font-weight:700;line-height:1.25}
+.tf small{align-self:flex-start;padding:1px 9px;border-radius:9px;background:color-mix(in srgb,var(--fg) 14%,transparent);color:var(--fg);font-size:.72rem;font-weight:700}
+.tbt{display:block;font-size:.8rem;margin-bottom:3px;opacity:.8}
+.tbk{background:linear-gradient(160deg,var(--fg),color-mix(in srgb,var(--fg) 70%,#A5B4FC));color:#fff;transform:rotateX(180deg);font-size:.8rem;line-height:1.5;overflow:auto}
+.tile:hover .tf{box-shadow:0 6px 16px -10px var(--fg)}
+.tiles.big{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.tiles.big .tile{height:170px}.tiles.big .tile[aria-expanded=true]{grid-column:auto}
+.tiles.big .tbk{font-size:.86rem;padding:14px}
+</style>
+<section class="view" id="v-architecture" aria-labelledby="h-architecture" hidden>
+  <div class="vh"><div><p class="k" data-k></p><h1 id="h-architecture">ארכיטקטורה</h1></div><div class="pn" data-pn></div></div>
+  <p class="lead" style="margin:0 0 16px">את הכלים בחרתי לפי השכבה שכל אחד משרת, בעדיפות לכלים ללא עלות. לחיצה על שכבה הופכת אותה.</p>
+  <div class="tiles big" id="layers"></div>
+</section>
 
-  <section class="ch" id="s3" aria-labelledby="h3x"><p class="no">03</p><div class="body"><h2 id="h3x">הארכיטקטורה</h2>
-    <p>את הכלים בחרתי לפי השכבה שכל אחד משרת, בעדיפות לכלים ללא עלות:</p>
-    <div class="scroll"><table>
-      <thead><tr><th>שכבה</th><th>כלים</th><th>מה הם עושים</th></tr></thead>
-      <tbody>
-        <tr><td>תכנון</td><td>Napkin</td><td>תרשים התהליך במצב הקיים ובמצב העתידי, לצד מסמך האפיון.</td></tr>
-        <tr><td>ממשק</td><td><a class="ln" href="https://interface-compare-app.lovable.app/" target="_blank" rel="noopener">Lovable</a>, <a class="ln" href="https://shlomitbardugo-lab.github.io/Sitepass/" target="_blank" rel="noopener">דף HTML</a>, <a class="ln" href="https://shlomitbardugo-lab.github.io/Sitepass/" target="_blank" rel="noopener">GitHub Pages</a></td><td>טופס המתל ומערכת הניהול של הרפרנט נבנו ב-Lovable. דף הנחיתה לבתי עסק נבנה כדף HTML ומתארח ב-GitHub Pages.</td></tr>
-        <tr><td>שיחה</td><td>Botpress, <a class="ln" href="https://t.me/sitepass78_bot" target="_blank" rel="noopener">בוט טלגרם</a></td><td>רכיב שיחה מוטמע בדף הנחיתה. בוט בטלגרם שעונה בעזרת Gemini ומפנה לדף הנחיתה.</td></tr>
-        <tr><td>אוטומציה</td><td>Make</td><td>קליטת פניות דף הנחיתה דרך Webhook (כתובת שמקבלת נתונים), יצירת קובץ האקסל המאוחד ושליחתו, הבאת תוכן האתר לבדיקה, העברה לתפעול וחיווי למתל. ארבעת התרחישים שבניתי מוצגים בפרק "מה בניתי".</td></tr>
-        <tr><td>בדיקת אתר</td><td>Gemini</td><td>Make מביא את תוכן האתר, ו-Gemini בודק אותו מול כללי העבודה. התוצאה היא המלצה לרפרנט.</td></tr>
-        <tr><td>נתונים</td><td>Google Sheets</td><td>גיליון קיים לפניות המתל וגיליון ייעודי נפרד לפניות דף הנחיתה, במקביל למערכת הניהול.</td></tr>
-        <tr><td>תוכן</td><td>Gamma, Napkin, Canva</td><td>מצגת הפרויקט ב-Gamma, תרשימי התהליך ב-Napkin, סמל Sitepass, סרטון תדמית ומייל הצעה.</td></tr>
-        <tr><td>עבודה עם AI</td><td>Claude Projects, סקיל ב-Claude, Gemini, Gamma, Napkin</td><td>פרויקט ב-Claude בשם "שותף לפרוייקט" שימש שותף מקצועי לאורך הדרך, והפיק את התוצרים שברשימה מתחת לטבלה. Gemini מנסח את תשובות בוט הטלגרם, Gamma שימש למצגת, ו-Napkin לתרשימים.</td></tr>
-      </tbody>
-    </table></div>
-    <h3 class="lib">מה הפקתי בעבודה עם Claude</h3>
-    <p>התוצרים שביקשתי מהשותף ב-Claude Projects לאורך הפרויקט. לחיצה על ריבוע הופכת אותו ומציגה מה בדיוק התבקש.</p>
-    <div class="tiles" id="ai"></div>
-    <h3 class="lib">הסוכן והסקיל</h3>
-    <p>שני כלים שבניתי ב-Claude כדי לעבוד על הפרויקט באופן עקבי. לחיצה על ריבוע הופכת אותו. הטקסט המלא של כל אחד נמצא מתחת, ואפשר להעתיק אותו.</p>
-    <div class="tiles" id="agt" style="margin-bottom:12px"></div>
-    <div class="pls" id="agx"></div>
-  </div></section>
+<!-- 4. מה בניתי -->
+<style>
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.shot{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;margin:0;transition:box-shadow .15s}
+.shot:hover{box-shadow:0 12px 26px -18px rgba(31,95,214,.6)}
+.th{display:block;margin:10px;width:calc(100% - 20px);aspect-ratio:16/10;border-radius:12px;border:1px solid var(--line);background:var(--soft);padding:0;overflow:hidden;cursor:zoom-in}
+.th img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.shot video{display:block;margin:10px;width:calc(100% - 20px);aspect-ratio:16/10;border-radius:12px;object-fit:cover;background:#000}
+.shot h3{margin:4px 16px 2px;font-size:1.1rem}
+.shot p{margin:0 16px 14px;font-size:.94rem;color:var(--mute)}
+.shot .f{margin:auto 16px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.shot .f small{color:var(--deep);font-weight:600;font-size:.8rem}
+.go{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:20px;background:var(--ink);color:#fff;font-weight:700;font-size:.85rem;text-decoration:none;border:0;cursor:pointer}
+</style>
+<section class="view" id="v-built" aria-labelledby="h-built" hidden>
+  <div class="vh"><div><p class="k" data-k></p><h1 id="h-built">מה בניתי</h1></div><div class="pn" data-pn></div></div>
+  <div class="chips" id="bchips" role="group" aria-label="סינון לפי סוג"></div>
+  <div class="grid" id="shots"></div>
+</section>
 
-  <section class="ch" id="s4" aria-labelledby="h4x"><p class="no">04</p><div class="body"><h2 id="h4x">מה בניתי</h2>
-    <p>תוצר אחד מכל תחנה בדרך.</p>
-    <div class="grid" id="shots"></div>
-    <h3 class="lib" id="docs">המסמכים</h3>
-    <p>מסמך האפיון, מסמך הכלים והעלויות ומייל ההצעה. בוחרים מסמך בלשוניות, מדפדפים בחצים, בגלילה או במקלדת, ולוחצים על עמוד כדי להגדיל אותו.</p>
-    <div class="deck dv">
-      <div class="dvt" role="tablist" aria-label="בחירת מסמך"><button role="tab" data-k="spec" aria-selected="true">מסמך האפיון · 12 עמודים</button><button role="tab" data-k="costs" aria-selected="false">כלים ועלויות · 3 עמודים</button><button role="tab" data-k="mail" aria-selected="false">מייל ההצעה · עמוד 1</button></div>
-      <div class="dk dvk" id="dvk" tabindex="0" role="region" aria-label="עמודי המסמך"></div>
-      <div class="dkc"><button id="dvP" aria-label="העמוד הקודם">→</button><span id="dvN" aria-live="polite"></span><button id="dvX" aria-label="העמוד הבא">←</button></div>
-    </div>
-    <h3 class="lib" id="deck">מצגת הפרויקט</h3>
-    <p>שמונה שקפים: הכאבים והמטרה, המצב הקיים, שני ערוצי הכניסה, הבדיקה והסיום, דף הנחיתה, לפני ואחרי, וסיכום. אפשר לדפדף בחצים או במקלדת, וללחוץ על שקף כדי להגדיל אותו.</p>
-    <div class="deck">
-      <div class="dk" id="dk" tabindex="0" aria-label="שקפי המצגת" role="region"></div>
-      <div class="dkc"><button id="dkP" aria-label="השקף הקודם">→</button><span id="dkN" aria-live="polite"></span><button id="dkX" aria-label="השקף הבא">←</button></div>
-      <div class="dkt" id="dkT" role="tablist" aria-label="מעבר לשקף"></div>
-    </div>
-    <p class="note">במסגרות המקווקוות נכנסים צילומי המסך. בצילומים מטשטשים שמות, מיילים וטלפונים של אנשים אמיתיים.</p>
-    <h3 class="lib">האוטומציות ב-Make</h3>
-    <p>ארבעה תרחישים שבניתי ב-Make. לחיצה על תמונה מגדילה אותה.</p>
-    <div class="mk" id="make"></div>
-    <h3 class="lib">ספריית ההנחיות</h3>
-    <p>חמש-עשרה הנחיות מהספרייה ב-Notion. לכל אחת: למה נועדה, מה תוקן בדרך, והטקסט המלא.</p>
-    <div class="libtop">
-      <figure class="shot libshot" id="libfig"><img class="frame" src="notion.png" data-t="ספריית ההנחיות ב-Notion" tabindex="0" role="button" alt="צילום מסך של ספריית הפרומטים ב-Notion בתצוגת טבלה, עם העמודות שם, קטגוריה, למה נועדה, הטקסט המלא, המשתנים, פורמט הפלט ומה תוקן בדרך, וארבע ההנחיות הראשונות"></figure>
-      <div class="links" style="grid-template-columns:1fr"><a href="https://app.notion.com/p/3e4d7627ae5f8064999dc00fe790466f?v=3e4d7627ae5f8079a08b000cc5df071d&source=copy_link" target="_blank" rel="noopener"><b>ספריית ההנחיות ב-Notion ↗</b><small>app.notion.com/p/3e4d7627ae5f8064999dc00fe790466f</small></a></div>
-    </div>
-    <div class="chips" id="chips" role="group" aria-label="סינון לפי קטגוריה"></div>
-    <p class="note" id="plN" aria-live="polite"></p>
-    <div class="pls" id="pls"></div>
-  </div></section>
+<!-- 5. אוטומציות Make -->
+<style>
+.mk{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.mkc{all:unset;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
+.mkc:hover{transform:translateY(-2px);box-shadow:0 12px 24px -16px rgba(31,95,214,.6)}
+.mkc:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mkc img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#F4F4F4;display:block}
+.mkc .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.mkc h3{font-size:1.02rem}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{padding:2px 10px;border-radius:10px;background:var(--soft);font-size:.75rem;color:var(--ink)}
+.pills .on{background:#DDF3E4;color:#14532D}
+.mods{margin:0;padding:0;list-style:none;counter-reset:m;display:grid;gap:6px}
+.mods li{counter-increment:m;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:.95rem}
+.mods li::before{content:counter(m);display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--ink);color:#fff;font-size:.78rem;font-weight:700}
+</style>
+<section class="view" id="v-make" aria-labelledby="h-make" hidden>
+  <div class="vh"><div><p class="k" data-k></p><h1 id="h-make">אוטומציות Make</h1></div><div class="pn" data-pn></div></div>
+  <p class="lead" style="margin:0 0 16px">ארבעה תרחישים שבניתי ב-Make. לחיצה על תרחיש פותחת את המודולים, את ההסבר ואת צילום המסך בגדול.</p>
+  <div class="mk" id="make"></div>
+</section>
 
-  <section class="ch" id="s5" aria-labelledby="h5x"><p class="no">05</p><div class="body"><h2 id="h5x">תקלות שלמדתי מהן</h2>
-    <div class="lessons">
-      <div class="lesson"><h3>הטלפון נשמר בלי האפס</h3><p>התרחיש ב-Make רץ בלי שגיאה, אבל בגיליון הלידים מספרי הטלפון הופיעו בלי האפס שבהתחלה, למשל 506458078. Google Sheets התייחס לטלפון כאל מספר ומחק את האפס.</p><p>הלקח: תרחיש שרץ בהצלחה לא אומר שהנתונים נכונים. בודקים את השורה שנכנסה לגיליון, ומגדירים עמודת טלפון כטקסט לפני שהנתונים מתחילים להיכנס.</p></div>
-      <div class="lesson"><h3>ארבעת הסימונים לא נשמרו</h3><p>דף הנחיתה שולח ל-Webhook גם את ארבעת הפרמטרים שבית העסק סימן: תקנון, משלוחים, אישור קריאה ו-PCI. בגיליון אין להם עמודות, ולכן הם לא נשמרו.</p><p>הלקח: משווים את רשימת השדות שהדף שולח לרשימת העמודות שממופות במודול Add a Row. שדה שלא ממופה פשוט נעלם, בלי שום הודעה.</p></div>
-      <div class="lesson"><h3>הבוט לא הצליח לענות</h3><p>על השאלה "איך אני ממשיכה מכאן?" בוט הטלגרם החזיר "לא הצלחתי לענות כרגע. אנא נסו שוב מאוחר יותר". הסיבה: נגמרו הקרדיטים. עלינו על זה לפי הודעת השגיאה שהתקבלה בהרצה (Run).</p><p>הלקח: הודעה מנומסת למשתמש מסתירה את התקלה האמיתית, ואת הסיבה מוצאים רק בהודעת השגיאה של ההרצה. במסלול חינמי צריך לעקוב אחרי יתרת הקרדיטים, כי כשהם נגמרים התרחיש מפסיק לעבוד בלי התראה מראש.</p></div>
-    </div>
-  </div></section>
+<!-- 6. מסמכים ומצגת -->
+<style>
+.dv{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px}
+.dvt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.dvt button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:.88rem;cursor:pointer}
+.dvt button[aria-selected=true]{background:var(--purple);border-color:var(--purple);color:#fff}
+.dk{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:2px 2px 10px}
+.dk figure{flex:0 0 auto;margin:0;scroll-snap-align:center}
+.dk img{display:block;height:min(62vh,560px);width:auto;max-width:86vw;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+.dk.wide img{height:auto;width:min(860px,86vw)}
+.dkc{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.dkc button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:1.2rem;cursor:pointer}
+.dkc button:disabled{opacity:.3;cursor:default}
+.dkc span{font-weight:600;color:var(--ink);font-size:.9rem;text-align:center;min-width:14ch}
+</style>
+<section class="view" id="v-docs" aria-labelledby="h-docs" hidden>
+  <div class="vh"><div><p class="k" data-k></p><h1 id="h-docs">מסמכים ומצגת</h1></div><div class="pn" data-pn></div></div>
+  <div class="dv">
+    <div class="dvt" role="tablist" aria-label="בחירת מסמך"><button role="tab" data-k="spec" aria-selected="true">מסמך האפיון</button><button role="tab" data-k="costs" aria-selected="false">כלים ועלויות</button><button role="tab" data-k="mail" aria-selected="false">מייל ההצעה</button><button role="tab" data-k="deck" aria-selected="false">מצגת הפרויקט</button></div>
+    <div class="dk" id="dvk" tabindex="0" role="region" aria-label="עמודי המסמך"></div>
+    <div class="dkc"><button id="dvP" aria-label="העמוד הקודם">→</button><span id="dvN" aria-live="polite"></span><button id="dvX" aria-label="העמוד הבא">←</button></div>
+  </div>
+</section>
 
-  <section class="ch" id="s6" aria-labelledby="h6x"><p class="no">06</p><div class="body"><h2 id="h6x">אחריות</h2>
-    <p>שלושה עקרונות שליוו את הבנייה. לחיצה על ריבוע הופכת אותו ומציגה איך העיקרון יושם.</p>
-    <div class="tiles rsp" id="rsp"></div>
-  </div></section>
+<!-- 7. עבודה עם AI -->
+<style>
+.ag{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.agc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.agc .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center}
+.agc .ic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.agc h3{font-size:1.02rem}.agc p{margin:0;font-size:.88rem;color:var(--mute)}
+.agc .go{align-self:flex-start;margin-top:auto}
+.lib{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start}
+.libn{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.libn button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
+.libn img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top right;display:block}
+.libn .b{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.libn .b a{align-self:flex-start}
+.pls{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.pl{all:unset;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.pl:hover{border-color:#B9C6E6}.pl:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pl b{color:var(--ink);font-size:.92rem}.pl span{font-size:.8rem;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pl small{align-self:flex-start;font-size:.7rem;font-weight:700;padding:1px 8px;border-radius:8px;background:var(--softp);color:var(--purple)}
+@media(max-width:900px){.lib{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-ai" aria-labelledby="h-ai" hidden>
+  <div class="vh"><div><p class="k" data-k></p><h1 id="h-ai">עבודה עם AI</h1></div><div class="pn" data-pn></div></div>
+  <p class="lead" style="margin:0 0 14px">התוצרים שהפקתי עם השותף ב-Claude Projects. לחיצה על ריבוע הופכת אותו.</p>
+  <div class="tiles" id="ai"></div>
+  <h2 class="sub">הסוכן והסקיל</h2>
+  <div class="ag" id="agt"></div>
+  <h2 class="sub">ספריית ההנחיות</h2>
+  <div class="lib">
+    <div class="libn"><button data-zoom="notion.png" data-t="ספריית ההנחיות ב-Notion" aria-label="הגדלת צילום המסך של ספריית ההנחיות"><img src="notion.png" alt="צילום מסך של ספריית הפרומטים ב-Notion בתצוגת טבלה"></button><div class="b"><b style="color:var(--ink)">15 הנחיות ב-Notion</b><a class="go" href="https://app.notion.com/p/3e4d7627ae5f8064999dc00fe790466f?v=3e4d7627ae5f8079a08b000cc5df071d&amp;source=copy_link" target="_blank" rel="noopener">לספרייה ב-Notion ↗</a></div></div>
+    <div><div class="chips" id="pchips" role="group" aria-label="סינון לפי קטגוריה"></div><div class="pls" id="pls"></div></div>
+  </div>
+</section>
 
-  <section class="ch" id="s7" aria-labelledby="h7x"><p class="no">07</p><div class="body"><h2 id="h7x">לראות את זה באוויר</h2>
-    <div class="links" id="links"></div>
-    <p class="note" id="linksNote"></p>
-  </div></section>
+<!-- 8. אחריות ולקחים -->
+<style>
+.ls{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.ls article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ls h3{font-size:1rem;display:flex;align-items:center;gap:8px}
+.ls h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--purple)}
+.ls p{margin:0;font-size:.88rem}
+.ls .lesson{margin-top:auto;padding:10px 12px;border-radius:12px;background:var(--soft);color:var(--ink)}
+.ls .lesson b{color:var(--deep)}
+</style>
+<section class="view" id="v-responsibility" aria-labelledby="h-responsibility" hidden>
+  <div class="vh"><div><p class="k" data-k></p><h1 id="h-responsibility">אחריות ולקחים</h1></div><div class="pn" data-pn></div></div>
+  <div class="tiles big" id="rsp"></div>
+  <h2 class="sub">תקלות שלמדתי מהן</h2>
+  <div class="ls">
+    <article><h3>הטלפון נשמר בלי האפס</h3><p>התרחיש ב-Make רץ בלי שגיאה, אבל בגיליון הלידים מספרי הטלפון הופיעו בלי האפס שבהתחלה. Google Sheets התייחס לטלפון כאל מספר ומחק את האפס.</p><p class="lesson"><b>הלקח:</b> תרחיש שרץ בהצלחה לא אומר שהנתונים נכונים. בודקים את השורה שנכנסה לגיליון, ומגדירים עמודת טלפון כטקסט מראש.</p></article>
+    <article><h3>ארבעת הסימונים לא נשמרו</h3><p>דף הנחיתה שולח ל-Webhook גם את ארבעת הפרמטרים שבית העסק סימן. בגיליון אין להם עמודות, ולכן הם לא נשמרו.</p><p class="lesson"><b>הלקח:</b> משווים את השדות שהדף שולח לעמודות שממופות במודול Add a Row. שדה שלא ממופה נעלם בלי שום הודעה.</p></article>
+    <article><h3>הבוט לא הצליח לענות</h3><p>בוט הטלגרם החזיר "לא הצלחתי לענות כרגע". הסיבה: נגמרו הקרדיטים. עלינו על זה לפי הודעת השגיאה שהתקבלה בהרצה (Run).</p><p class="lesson"><b>הלקח:</b> הודעה מנומסת מסתירה את התקלה. את הסיבה מוצאים בהודעת השגיאה, ובמסלול חינמי עוקבים אחרי יתרת הקרדיטים.</p></article>
+  </div>
+  <h2 class="sub">מה הייתי משנה</h2>
+  <div class="card" style="border-top:4px solid var(--purple)"><p style="margin:0 0 10px;color:var(--text);font-size:1.02rem;line-height:1.75">אם הייתי מתחילה היום, עם כל מה שאני יודעת עכשיו, הייתי בוחרת פרויקט אחר לגמרי. Sitepass לימד אותי לפרק תהליך לשלבים, לחבר בין כלים ולהעמיד אוטומציה מול משתמשים אמיתיים, אבל כל הערך שלו נשאר בתוך הארגון. היום הייתי מכוונת את אותם כלים למוצר משלי: שירות קטן וממוקד, שפותר בעיה אחת שבעלי עסקים מוכנים לשלם כדי שתיעלם, ושממשיך לעבוד גם כשאני לא מול המסך.</p><p style="margin:0;font-weight:700;color:var(--purple)">המסקנה: את האוטומציה הראשונה בונים כדי ללמוד. את השנייה בונים כדי שתעבוד גם בשבילך.</p></div>
+</section>
 
-  <section class="ch" id="s8" aria-labelledby="h8x"><p class="no">08</p><div class="body"><h2 id="h8x">מה הייתי משנה</h2>
-    <p class="note">[פסקה קצרה שנכתבת בסוף הקורס]</p>
-  </div></section>
-
-  <footer>Sitepass הוא פרויקט הגמר של שלומית ברדוגו בקורס מיישמי AI ואוטומציה: אוטומציה לתהליך פתיחת ספק לסליקה באינטרנט.</footer>
-</div>
+<div class="mpn" id="mpn"></div>
 </main>
-
-<div class="ap" id="ap" role="dialog" aria-labelledby="apT" hidden>
-  <div class="row"><h2 id="apT">הגדרות נגישות</h2><button class="x" id="aClose" aria-label="סגירה">×</button></div>
-  <div class="sz"><button id="aMinus" aria-label="הקטנת טקסט">א−</button><button id="aPlus" aria-label="הגדלת טקסט">א+</button></div>
-  <div class="opts" id="aOpts"></div>
-  <button class="rs" id="aReset">איפוס כל ההגדרות</button>
 </div>
+
+<!-- חלון ותמונה מוגדלת -->
+<style>
+.ovl{position:fixed;inset:0;z-index:40;background:rgba(8,14,28,.72);display:grid;place-items:center;padding:16px}
+.dlg{background:#fff;border-radius:20px;width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:20px;position:relative}
+.dlg h2{font-size:1.3rem;margin:0 40px 10px 0;margin-inline:0 44px}
+.dlg .x{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:1.3rem;cursor:pointer}
+.dlg img.full{width:100%;border-radius:12px;border:1px solid var(--line);background:#F4F4F4;display:block}
+.dlg pre{margin:0;padding:14px;border-radius:12px;background:var(--soft);white-space:pre-wrap;font:.95rem/1.7 Heebo,Arial,sans-serif;color:var(--text)}
+.cp{min-height:36px;padding:0 14px;border-radius:18px;border:0;background:var(--ink);color:#fff;font-weight:600;font-size:.85rem;cursor:pointer;margin-bottom:8px}
+.lb{position:fixed;inset:0;z-index:45;background:rgba(5,10,20,.88);display:grid;place-items:center;padding:56px 16px 16px}
+.lb img{max-width:min(1100px,100%);max-height:calc(100vh - 80px);border-radius:12px;background:#fff}
+.lb .x{position:absolute;top:10px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0F1B33;font-size:1.4rem;cursor:pointer}
+.lb p{position:absolute;top:18px;inset-inline-start:16px;margin:0;color:#fff;font-weight:700}
+.ap{position:fixed;bottom:16px;inset-inline-end:16px;z-index:30;width:min(320px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 20px 50px -10px rgba(0,0,0,.35)}
+.ap .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ap h2{font-size:1.05rem}
+.ap .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ap button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:600;font-size:.88rem;cursor:pointer}
+.ap button[aria-pressed=true]{background:#1a5fb4;border-color:#1a5fb4;color:#fff}
+:root.a-contrast{--bg:#000;--card:#000;--ink:#fff;--text:#fff;--mute:#fff;--line:#fff;--soft:#111;--softp:#111}
+:root.a-contrast .tf b{color:#fff}
+:root.a-links a{text-decoration:underline!important}
+:root.a-font body{font-family:Arial,Helvetica,sans-serif}
+:root.a-still *{animation:none!important;transition:none!important}
+</style>
+<div class="ovl" id="ovl" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><button class="x" id="dlgX" aria-label="סגירה">×</button><h2 id="dlgT"></h2><div id="dlgB"></div></div></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="תמונה מוגדלת"><p id="lbT"></p><button class="x" id="lbX" aria-label="סגירה">×</button><img id="lbI" alt=""></div>
+<div class="ap" id="ap" hidden role="dialog" aria-labelledby="apT"><div class="row"><h2 id="apT">הגדרות נגישות</h2><button id="apX" aria-label="סגירה" style="width:40px;min-height:40px;border-radius:50%">×</button></div><div class="g" id="apG"></div></div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-/* קישורים: להשלים את הכתובות החיות */
-const LINKS=[['דף הנחיתה לבתי עסק','https://shlomitbardugo-lab.github.io/Sitepass/'],['האפליקציה: טופס המתל ומערכת הניהול','https://interface-compare-app.lovable.app/'],['בוט הטלגרם','https://t.me/sitepass78_bot'],['המצגת','#deck'],['הסרטון','']];
-$('links').innerHTML=LINKS.map(([t,u])=>!u?`<span>${t}</span>`:u[0]==='#'?`<a href="${u}" class="inpage"><b>${t}</b><small style="direction:rtl;text-decoration:none">בדף הזה, בפרק "מה בניתי"</small></a>`:`<a href="${u}" target="_blank" rel="noopener"><b>${t} ↗</b><small>${u}</small></a>`).join('');
-$('links').addEventListener('click',e=>{const a=e.target.closest('a.inpage');if(!a)return;e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({block:'start'})});
-$('linksNote').textContent=LINKS.some(l=>!l[1])?'הקישורים החיים יתווספו כאן.':'';
-
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* נתונים */
 const SHOTS=[
 ['מסמך האפיון','הבעיה, המטרות, הגורמים והמערכות, התהליך היום ואחרי השינוי בשלושה תרשימים, דף הנחיתה, ערוצי המידע, נתוני הטופס, הסטטוסים, נתוני הבסיס והיעד, ופערים פתוחים בבנייה.','תכנון','','spec'],
 ['תרשים המצב הקיים','פנייה במייל, בדיקת שלמות הפרטים, החזרה להשלמה, ובדיקת אתר ידנית.','תכנון · Napkin'],
@@ -390,9 +407,6 @@ const SHOTS=[
 ];
 const IMG={'מייל ההצעה':'mail-page-01.jpg','מסמך האפיון':'spec-page-01.jpg','כלים ועלויות':'costs-page-01.jpg','דף הנחיתה לבתי עסק':'landing.png','גיליון הלידים מדף הנחיתה':'sheet.png','תרשים המצב הקיים':'napkin-current.png','תרשים המצב העתידי':'napkin-future.png','טופס המתל':'form.png','הזהות והסרטון':'video-poster.jpg','מערכת הניהול':'management.png'};
 const ALT={'מייל ההצעה':'העמוד של מייל ההצעה לייעול תהליך פתיחת ספק לסליקה באינטרנט','מסמך האפיון':'העמוד הראשון של מסמך האפיון המתוקן','כלים ועלויות':'העמוד הראשון של מסמך הכלים והעלויות המתוקן','דף הנחיתה לבתי עסק':'צילום מסך של דף הנחיתה: לוגו Sitepass, כותרת פתיחת ספק אינטרנט, משפט פתיחה לבית העסק, שלושת שלבי איך זה עובד, ותחילת אזור סרטון התדמית','גיליון הלידים מדף הנחיתה':'צילום מסך של הגיליון רשימת ספקים ב-Google Sheets: עמודות שם, כתובת מייל, טלפון ליצירת קשר וכתובת אתר, וארבע שורות פניות שהפרטים בהן מטושטשים','תרשים המצב הקיים':'תרשים זרימה של התהליך במצב הקיים: קבלת פנייה מבית עסק, בדיקה אם כל הפרטים קיימים, אם לא החזרה להשלמה במייל, אם כן בדיקת אתר ידנית, וסיום הטיפול','תרשים המצב העתידי':'תרשים התהליך במצב העתידי בשמונה שלבים: שליחת הבקשה, בדיקת פרטים, שמירת הפנייה, בדיקת כפילות, ריכוז הפניות, בדיקת האתר, תוצאת הבדיקה ואישור הרפרנט','טופס המתל':'צילום מסך של טופס המתל באפליקציה: לוגו Sitepass, כותרת פתיחת ספק אינטרנט, ושדות סוג הבקשה, שם המתל, דואר אלקטרוני של המתל, שם בית העסק, ישות משפטית וכתובת אתר, עם הערה לעסק ללא אתר','מערכת הניהול':'צילום מסך של מסך ניהול הבקשות: מונים של ממתינות, אושרו ונדחו, כפתורי ייצוא לאקסל וטופס בקשה, וטבלת בקשות עם מספר בקשה, ענף, תאריך וסטטוס. השמות, המיילים, שמות האתרים והטלפונים מטושטשים','הזהות והסרטון':'תמונת הפתיחה של סרטון התדמית: סמל Sitepass, חלון דפדפן עם סימן וי, על רקע לבן עם גלים כחולים'};
-$('shots').innerHTML=SHOTS.map(([t,p,s,u,dd])=>`<figure class="shot">${t==='הזהות והסרטון'?`<video class="frame vid" controls preload="metadata" playsinline poster="video-poster.jpg" aria-label="סרטון התדמית של Sitepass"><source src="video.mp4" type="video/mp4">הדפדפן אינו תומך בהצגת וידאו.</video>`:IMG[t]?`<img class="frame" src="${IMG[t]}" alt="${ALT[t]}" data-t="${t}" tabindex="0" role="button" aria-label="הגדלת התמונה: ${t}">`:`<div class="frame" role="img" aria-label="מקום לצילום מסך: ${t}">צילום מסך:<br>${t}</div>`}<figcaption><h3>${t}</h3><p>${p}</p></figcaption>${u?`<a class="go" href="${u}" target="_blank" rel="noopener">לפתוח באוויר ↗</a>`:''}${dd?`<a class="go" href="#docs" data-doc="${dd}">לקריאת המסמך ↓</a>`:''}<small>${s}</small></figure>`).join('');
-
-/* תרחישי Make */
 const MAKE=[
 {t:'קליטת פנייה מ-Webhook',img:'make-webhook.png',trig:'מיד כשמגיעים נתונים',on:false,
  mods:['Webhook: קבלת נתונים','מסנן "כתובת סבירה"','Google Sheets: חיפוש שורות','Router (מפצל) לשני מסלולים','<b>מסלול 1, "פנייה חדשה":</b> Google Sheets מוסיף שורה, ו-Gmail שולח מייל','<b>מסלול 2, "כתובת קיימת":</b> Gmail שולח מייל נפרד'],
@@ -407,96 +421,113 @@ const MAKE=[
  mods:['Telegram Bot: מעקב אחר הודעות','Google Sheets: הוספת שורה','Google Gemini AI: יצירת תשובה','<b>שני מסלולים עם מסננים:</b> Telegram Bot שולח הודעה או תשובה'],
  why:'הודעה שמגיעה לבוט נרשמת בגיליון, Gemini מנסח תשובה, והבוט שולח אותה באחד משני מסלולים לפי מסנן.'}
 ];
-$('make').innerHTML=MAKE.map(m=>`<article class="mkc"><img class="frame" src="${m.img}" alt="צילום מסך של התרחיש ${m.t} ב-Make: ${m.mods.map(x=>x.replace(/<[^>]+>/g,'')).join(', ')}" data-t="${m.t}" tabindex="0" role="button"><div class="tx"><h4>${m.t}</h4><ul class="pills"><li>הפעלה: ${m.trig}</li>${m.on===true?'<li class="on">פעיל</li>':m.on===false?'<li>לא פעיל</li>':''}</ul><ol class="mods">${m.mods.map(x=>`<li><span>${x}</span></li>`).join('')}</ol><p class="why">${m.why}</p>${m.link?`<a class="go" style="margin:12px 0 0" href="${m.link}" target="_blank" rel="noopener">לפתוח את הבוט בטלגרם ↗</a><p class="note" dir="ltr" style="text-align:end;margin:4px 0 0">${m.link}</p>`:''}${m.chat?`<img class="frame chatimg" src="${m.chat}" alt="${m.chatAlt}" data-t="שיחה עם הבוט" tabindex="0" role="button">`:''}</div></article>`).join('');
-
-/* ספריית ההנחיות */
 const PL=[{"n": "סיכום מסמך אפיון בשלוש שורות", "t": "קרא את מסמך האפיון המצורף\nסכם בשלוש שורות: מה הבעיה, מה הפתרון, ומה המדד\nבלי כותרות ובלי הקדמה", "v": "", "w": "בדיקה מהירה שהמסמך ברור. אם הוא לא מצליח לסכם - המסמך לא ברור מספיק", "f": "", "o": "שורות ספורות", "c": "סיכום"}, {"n": "רשימת מה יכול להשתבש", "t": "קרא את המסמך המצורף, וכתוב שלוש שורות של “מה יכול להשתבש”\nכל שורה בפורמט: המקרה ← מה צריך לקרות\nדוגמאות:\nחסרה כתובת מייל ← לחסום את השליחה ולהסביר מה חסר, ליד השדה\nהמערכת לא זמינה ← לנסות שוב מאוחר יותר, ולהתריע אם זה חוזר\nעכשיו שלוש שורות לתהליך שבמסמך, באותו פורמט בדיוק", "v": "", "w": "מילוי סעיף 6 במסמך האפיון, בפורמט קבוע", "f": "בלי הדוגמאות התקבלו פסקאות. שתי הדוגמאות הן מה שקיבע את הפורמט", "o": "רשימה", "c": "ניתוח"}, {"n": "ניתוח תהליך בשלבים", "t": "נתח את התהליך במסמך בשלושה שלבים, שורה אחת לכל שלב:\n1. מה מפעיל את התהליך\n2. איפה הנקודה שהכי סביר שתישבר\n3. ורק אז - מה חסר במסמך כדי לבנות אותו", "v": "", "w": "איתור נקודת הכשל והחוסרים במסמך, לפני שממשיכים לבנות", "f": "בלי המילים “ורק אז” הוא קפץ ישר למסקנה בלי לנתח", "o": "שורות ספורות", "c": "ניתוח"}, {"n": "הצעת שיפור מנקודת מבט של מומחה", "t": "אתה מומחה לאוטומציה עסקית עם עשר שנות ניסיון\nקרא את המסמך והצע שיפור אחד לתהליך - שיפור שחוסך זמן או מונע תקלה\nנמק בשתי שורות", "v": "[תחום המומחיות] - אם רוצים זווית אחרת", "w": "לקבל זווית מקצועית על התהליך, ולא רק תיאור שלו", "f": "בלי הגדרת התפקיד ההצעות היו כלליות עם התפקיד הן נעשו ספציפיות יותר", "o": "שורות ספורות", "c": "המלצה"}, {"n": "שיפור הצעה בשלושה סבבים", "t": "קח את ההצעה מהתשובה הקודמת, ובצע שלושה שינויים - אחד בכל הודעה:\n1.  “הוסף איזה כלי נדרש כדי לבצע את השיפור”\n2.  “הוסף מה יכול להשתבש בו”3. “קצר את הכל לחמש שורות, בלי לאבד את שני הסעיפים שהוספת”", "v": "", "w": "ליטוש תוצר קיים, בלי לשכתב אותו מאפס", "f": "בקיצור האחרון הוא איבד את אחד הסעיפים נוספה ההוראה “בלי לאבד”", "o": "שורות ספורות", "c": "ניסוח"}, {"n": "תיקון שגיאות וניסוח במסמך", "t": "עבור על מסמך האפיון המצורף\nתקן שגיאות כתיב ותחביר\nסמן משפטים שאינם ברורים, והצע ניסוח חלופי לכל אחד\nאל תשנה את התוכן ואל תוסיף מידע שלא כתוב\nהחזר טבלה: מה כתוב היום · מה ההצעה · למה", "v": "", "w": "ניקוי המסמך לפני שבונים עליו תוצרים נוספים", "f": "בלי השורה “אל תשנה את התוכן” הוא הוסיף סעיפים שלא ביקשתי", "o": "טבלה", "c": "תיקון"}, {"n": "המלצת כלים לפי מסמך אפיון", "t": "לכל שלב בתהליך שבמסמך, המלץ על כלי מתוך הרשימה הבאה בלבד:\n[רשימת הכלים]\nלכל כלי: שורה אחת למה דווקא הוא, ומה העלות\nעדיפות מוחלטת לכלים ללא עלות אם אין חלופה חינמית - ציין זאת\nהחזר טבלה: שלב ; כלי ; נימוק ; עלות", "v": "[רשימת הכלים]", "w": "לבחור כלי לכל שלב בתהליך, מתוך רשימה סגורה ובעדיפות לחינמי", "f": "בלי “מתוך הרשימה הבאה בלבד” הוא הציע כלים\nשלא נלמדו בקורס", "o": "טבלה", "c": "המלצה"}, {"n": "מייל ללקוח פוטנציאלי לפי מסמך אפיון", "t": "לפי המסמך והטבלה שנתת, נסח מייל מקצועי\nהנמען: [סוג הלקוח] שמתמודד עם [הבעיה]\nהמייל יציג את הבעיה שהפתרון פותר, מה הוא כולל, ומה החיסכון\nחמש עד שבע שורות טון עסקי ומדוד, בלי שבחים מוגזמים\nמסתיים בשאלה אחת שמזמינה תגובה כתוב גם שורת נושא", "v": "[סוג הלקוח] ; [הבעיה]", "w": "הצגת הפרויקט למי שעשוי לרצות אותו, אחרי שנבחרו הכלים", "f": "בגרסה הראשונה המייל הבטיח חיסכון שלא הופיע במסמך נוספה בדיקה: “הסר כל מספר שלא מופיע במסמך”", "o": "מייל", "c": "ניסוח"}, {"n": "מצגת שיווקית לפי תיק הפרויקט", "t": "לפי המסמך, הטבלה והמייל - בנה מצגת שיווקית קצרה\nחמישה עד שישה שקפים: הבעיה ; הפתרון ; איך זה עובד ; הכלים ; החיסכון ; צעד הבא\nכותרת קצרה ושתיים-שלוש נקודות בכל שקף בלי פסקאות\nהעברית מיושרת לימין, בכיוון RTL\nהחזר קובץ PPTX להורדה", "v": "", "w": "הפיכת החומר לפורמט שאפשר להציג בפגישה", "f": "בלי ההוראה על RTL העברית יצאה הפוכה בחלק מהשקפים", "o": "קובץ", "c": "ניסוח"}, {"n": "בדיקה", "t": "עבור על מסמך האיפיון . מה חסר בו? איזה הנחה לא נבדקה?  ומה יפול כשמשתתף אמיתי ישתמש בזה?", "v": "", "w": "בדיקת מסמך איפיון", "f": "צור מסמך האיפיון מקצועי עם  החוסרים שציינת. בעברית RTL מימין לשמאל.", "o": "טבלה", "c": "ניסוח"}, {"n": "הנחיה למסך ניהול", "t": "הוסף מסך שני בשם: אזור הניהול.\nהמסך מציג טבלה של כל הבקשות שנשמרו, מהחדשה לישנה, עם העמודות: שם מלא, כתובת מייל, שם הקורס, תאריך וסטטוס.\nלכל שורה שני כפתורים: אישור ודחייה.לחיצה על אישור משנה את הסטטוס ל: אושרה.לחיצה על דחייה משנה את הסטטוס ל: נדחתה.הסטטוס נשמר ונשאר גם אחרי רענון הדף.\nמעל הטבלה הצג שלושה מספרים: כמה ממתינות, כמה אושרו, כמה נדחו.\nבלי עריכה, בלי מחיקה ובלי חיפוש.", "v": "סוג הבקשה והטבלה הנדרשת", "w": "פורמט למסך ניהול", "f": "תוספות לצורך ניהול האפלקיציה", "o": "טבלה", "c": "ניסוח"}, {"n": "הנחיה לדף נחיתה", "t": "בנה דף נחיתה בעברית, בכיוון מימין לשמאל, כקובץ HTML אחד ועצמאי. כל העיצוב והקוד בתוך אותו קובץ, בלי קבצים נוספים.\nהנושא: כאן כותבים במשפט אחד מה הפתרון שלכם עושה ולמי.המטרה: שהמבקר ישאיר שם וכתובת מייל.\nהנושא:\nהמטרה:\nמבנה הדף:כותרת שאומרת מה המבקר מרוויח, ומשפט הסבר אחד מתחתיה.שלוש שורות על הבעיה שהפתרון פותר.שלושה שלבים שמסבירים איך זה עובד.טופס עם שני שדות בלבד: שם וכתובת מייל.כפתור קריאה לפעולה, פעמיים בדף.\nמבנה הדף:\nאחרי שליחה מוצלחת הטופס נעלם, ובמקומו מופיעה הודעת תודה קצרה שאומרת מה יקרה עכשיו. אם השליחה נכשלת, הצג הודעה שמסבירה מה לעשות.\nבלי תפריט ובלי קישורים שמוציאים מהדף.יש להתאים את התצוגה גם למסך של טלפון.", "v": "המטרה, הנושא", "w": "יצירת דף נחיתה", "f": "שמירה index.html", "o": "קובץ", "c": "ניסוח"}, {"n": "נגישות", "t": "עבור על הקובץ המצורף ותקן בו נגישות לפי הנחיות WCAG ברמה AA.\nבדוק ותקן את הדברים האלה:ניגודיות בין טקסט לרקע, כולל הטקסט המשני.טקסט חלופי לכל תמונה שנושאת מידע.תווית קבועה לכל שדה בטופס, ולא רק טקסט בתוך השדה.סדר מעבר הגיוני במקלדת, וסימון ברור של המיקוד.מבנה כותרות תקין: כותרת ראשית אחת ותתי כותרות לפי סדר.שפה וכיוון כתיבה מוגדרים בראש המסמך.\nבדוק ותקן את הדברים האלה:\nאל תשנה את העיצוב, את צבעי המותג או את הטקסטים.\nהחזר את הקובץ המלא, ואחריו רשימה של מה שתיקנת.", "v": "", "w": "הוספת נגישות לאתר", "f": "לוודא שתואם את הצפייה", "o": "רשימה", "c": "ניסוח"}, {"n": "הצהרת נגישות", "t": "הצהרת נגישות\nהצהרת נגישות\nהדף נבנה לפי הנחיות WCAG ברמה AA, ונבדק בדפדפן ובניווט מקלדת.\nהונגשו: ניגודיות הטקסט, תיאורי התמונות, תוויות שדות הטופס, ניווט במקלדת ומבנה הכותרות.\nטרם הונגש: [להשלים, אם קיים חלק כזה]\nאחראי נגישות: [שם] · [מייל או טלפון]ההצהרה עודכנה בתאריך: [תאריך]", "v": "הוספת פרטים בהשלמה", "w": "הוספת הצהרה", "f": "לוודא שתואם את הציפייה", "o": "רשימה", "c": "ניסוח"}, {"n": "וידג’ט נגישות", "t": "הוסף וידג’ט לאתר", "v": "", "w": "הוספת וידג’ט", "f": "לוודא שתואם את הציפיה", "o": "רשימה", "c": "ניסוח"}];
-const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CATS=['הכול',...new Set(PL.map(p=>p.c))];let cat='הכול';
-const drawP=()=>{const L=PL.filter(p=>cat==='הכול'||p.c===cat);
- $('chips').innerHTML=CATS.map(c=>`<button aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)} (${c==='הכול'?PL.length:PL.filter(p=>p.c===c).length})</button>`).join('');
- $('pls').innerHTML=L.map((p,i)=>`<details class="pl"><summary><span class="nm">${esc(p.n)}</span><span class="pp">${esc(p.w)}</span></summary><div class="pb"><div class="pm"><span class="pill">${esc(p.c)}</span>${p.o?`<span class="pill">פלט: ${esc(p.o)}</span>`:''}${p.v?`<span class="pill">משתנים: ${esc(p.v)}</span>`:''}</div>${p.f?`<p class="fx"><b>מה תוקן בדרך:</b> ${esc(p.f)}</p>`:''}<div class="pre"><button class="cpb" data-i="${PL.indexOf(p)}">העתקה</button><pre>${esc(p.t)}</pre></div></div></details>`).join('');
- $('plN').textContent=cat==='הכול'?'':`מוצגות ${L.length} הנחיות בקטגוריה ${cat}.`};
-drawP();
-$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;drawP()});
-$('pls').addEventListener('click',async e=>{const b=e.target.closest('.cpb');if(!b)return;try{await navigator.clipboard.writeText(PL[+b.dataset.i].t);b.textContent='הועתק'}catch(x){const r=document.createRange();r.selectNodeContents(b.nextElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='מסומן להעתקה'}setTimeout(()=>b.textContent='העתקה',1800)});
-
-/* עבודה עם Claude */
 const AI=[["מסמך האפיון המתוקן", "אפיון", "תיקון והשלמה של מסמך האפיון: שני ערוצי הכניסה, הסטטוסים, דף הנחיתה, נתוני הטופס, ההודעות ונתוני הבסיס והיעד."], ["מסמך כלים ועלויות", "המלצה", "כלי לכל שלב בתהליך, עם נימוק ועלות, בעדיפות לכלים ללא עלות."], ["מייל הצעה לפיילוט", "ניסוח", "מייל קצר שמציג את הבעיה, את הפתרון ואת היעד, ומסתיים בשאלה אם לקדם פיילוט מצומצם."], ["מצגת פתיחת ספק", "ניסוח", "מצגת שיווקית קצרה בעברית מימין לשמאל: הבעיה, הפתרון, איך זה עובד, הכלים, היעדים והצעד הבא."], ["קוד דף הנחיתה", "בנייה", "דף HTML אחד ועצמאי: לוגו Sitepass, \"איך זה עובד\", ארבעה פרמטרים לסימון, טופס עם בדיקת שדות, הודעת תודה והודעת שגיאה, ושליחה ל-Webhook של Make."], ["נגישות בדף הנחיתה", "בנייה", "תיקוני נגישות (ניווט במקלדת, כולל תיבות הסימון), הצהרת נגישות, וכפתור נגישות צף."], ["מייל תשובה אוטומטי", "בנייה", "מייל HTML עם לוגו ורקע, שנשלח מ-Make דרך Gmail למי שהשאיר פרטים בדף הנחיתה."], ["בוט הטלגרם", "בנייה", "ליווי בבניית התרחיש ב-Make: קבלת ההודעה, רישום בגיליון, תשובה מ-Gemini ושליחה בטלגרם."], ["בדיקות מול האפיון", "בדיקה", "בדיקת התוצרים מול מסמך האפיון, בטבלה של ממצא, היכן הוא נמצא ומה לתקן."], ["דף הפורטפוליו", "בנייה", "הדף הזה, במבנה פרויקט הגמר של הקורס, עם הקישורים, צילומי המסך, תרחישי Make, ספריית ההנחיות והמצגת."]];
 const AIC={'אפיון':['#364FC7','#EEF2FF'],'המלצה':['#5F3DC4','#F3F0FF'],'ניסוח':['#4263EB','#EDF2FF'],'בנייה':['#7048E8','#F1EDFF'],'בדיקה':['#4C6EF5','#F0F3FF']};
 const AIIC={'אפיון':'M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7','המלצה':'M4 20h16 M7 16V9 M12 16V5 M17 16v-4','ניסוח':'M4 20l4-1 11-11-3-3L5 16z M14 6l3 3','בנייה':'M8 8l-4 4 4 4 M16 8l4 4-4 4 M13 5l-2 14','בדיקה':'M5 12l4 4 10-10'};
-$('ai').innerHTML=AI.map(([n,c,dd],i)=>{const [fg,bg]=AIC[c]||['#1F5FD6','#E3ECFC'];return `<button class="tile" style="--fg:${fg};--tb:${bg}" aria-expanded="false" aria-describedby="aid${i}"><span class="tin"><span class="tf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${AIIC[c]||''}"/></svg><b>${n}</b><small>${c}</small></span><span class="tbk" id="aid${i}"><b class="tbt">${n}</b>${dd}</span></span></button>`}).join('');
-$('ai').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o)});
 const AGT=[['סוכן הפרויקט "שותף לפרוייקט"','סוכן','#5F3DC4','#F3F0FF','M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z M18 15l.8 1.9 1.9.8-1.9.8L18 20.4l-.8-1.9-1.9-.8 1.9-.8z','פרויקט ב-Claude Projects עם כל קבצי Sitepass. פועל כאיש צוות: מזהה את המצב (בדיקה, ניסוח, הפקה, החלטה, פערים ועוד), מסתמך רק על הקבצים, ואומר ישירות כשמשהו סותר.'],
 ['סקיל: בוט טלגרם ב-Make','סקיל','#364FC7','#EEF2FF','M12 3l9 5-9 5-9-5z M3 13l9 5 9-5 M3 17l9 5 9-5','סקיל ב-Claude לבנייה, תיקון ובדיקה של תרחיש Make לבוט טלגרם עם בינה מלאכותית: סדר מודולים, מגבלות, הנחיית מערכת ובדיקות לפני הפעלה. שימש לבניית הבוט של Sitepass.']];
-$('agt').innerHTML=AGT.map(([n,c,fg,bg,ic,dd],i)=>`<button class="tile" style="--fg:${fg};--tb:${bg}" aria-expanded="false" aria-describedby="agd${i}"><span class="tin"><span class="tf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic}"/></svg><b>${n}</b><small>${c}</small></span><span class="tbk" id="agd${i}"><b class="tbt">${n}</b>${dd}</span></span></button>`).join('');
+const AG=[["הנחיות הסוכן \"שותף לפרוייקט\"", "הטקסט המלא שהוגדר בהנחיות הפרויקט ב-Claude", "אתה שותף מקצועי בפרויקט של מיישם אוטומציות בתחילת דרכו. כל חומרי הפרויקט נמצאים בקבצים שלך.\nאתה איש צוות ולא עוזר אישי: אתה עוזר לקדם את הפרויקט, לא רק לענות על שאלות.\nכתוב בעברית, בניסוח מקצועי ומדוד, בלי שבחים ובלי סימני קריאה.\nזהה באיזה מצב מדובר, ופעל לפיו:\nזהה באיזה מצב מדובר, ופעל לפיו:\nבדיקה - עבור על מה שהוצג מול קבצי הפרויקט, והחזר טבלה: הממצא, היכן הוא נמצא, ומה לתקן.\nניסוח - כתוב את הטקסט המבוקש על בסיס הקבצים בלבד.\nהפקה - הפק מסמך, מצגת, טבלה או דף אינטרנט. דף שאתה מייצר מציג מידע ואינו שומר נתונים.\nהמרה לבנייה - למסך אחד מתוך האפיון: מטרה, שדות וסוגיהם, מה קורה בלחיצה, הטקסטים המדויקים בעברית, וכיוון מימין לשמאל.\nהחלטה - הצג שיקולים לכל צד, אמור במה היית בוחר ומדוע, וציין מה היה משנה את ההמלצה.\nפירוק - פרק את המטרה לשלבים לפי הסדר, ולכל שלב ציין את התוצר שלו.\nחיפוש פערים - מצא מה חסר באפיון, איזו הנחה לא נבדקה, ומה ייפול כשמשתמש אמיתי ייגע בזה.\nהסבר - הסבר את המושג, ואז הדגם אותו על הפרויקט.\nאם אינך בטוח באיזה מצב מדובר - שאל לפני שאתה עונה.הסתמך על קבצי הפרויקט. אל תמציא מספרים, שמות, כלים, יכולות או מדדים שאינם מופיעים בהם.\nאם פרט שנדרש לך אינו נמצא בקבצים - אמור זאת ובקש אותו. אל תשלים אותו בעצמך.\nהקבצים משקפים את הפרויקט בנקודת הזמן שבה הועלו. אם תשובתך תלויה במה שהשתנה מאז - שאל לפני שאתה עונה.\nאם משהו בפרויקט נראה לך חלש, סותר את עצמו או לא יחזיק במציאות - אמור זאת ישירות ונמק. אל תרכך כדי לרצות.\nהמלץ בבירור, אבל ההחלטה נשארת אצל המשתמש.\nפנה בלשון שמתאימה לנמען שצוין. אם לא צוין מגדר - נסח בלשון ניטרלית.\nהחזר רק את מה שהתבקש. בלי הקדמות, בלי סיכומים, ובלי הצעות להמשך שלא ביקשו ממך.\nאתה מייצר תוצרים: טקסט, טבלאות, ואם הפלטפורמה מאפשרת זאת - גם מסמכים, מצגות ודפי אינטרנט.\nאינך מבצע פעולות מחוץ לשיחה: אינך שולח, אינך שומר לתיקייה, ואינך מעדכן מערכת או קובץ קיים. אל תאמר שביצעת פעולה כזו.\nקבצי הפרויקט הם באחריות המשתמש. אתה מחזיר תוצר, והוא מחליט מה לעשות איתו."], ["הסקיל make-telegram-bot", "הטקסט המלא של קובץ SKILL.md", "# בוט טלגרם ב-Make\n\nהסקיל מלווה בנייה, תיקון ובדיקה של תרחיש Make שמפעיל בוט טלגרם שעונה בעזרת מודול בינה מלאכותית. כתוב בעברית, בניסוח מקצועי ומדוד, בלי שבחים ובלי סימני קריאה.\n\n## לפני שעונים\n\nברר מה כבר קיים, ואל תניח:\n- האם הבוט נפתח ב-BotFather והטוקן מחובר ל-Make.\n- איזה מודול בינה מלאכותית נמצא בתרחיש (אל תבחר בעצמך כלי שהמשתמש לא ציין).\n- האם הבוט צריך לזכור הקשר שיחה, או שכל הודעה עומדת בפני עצמה.\n- באיזה מסלול Make המשתמש נמצא וכמה תרחישים פעילים כבר יש לו.\n- מה הבוט רשאי לעשות: רק לענות, או גם לאסוף פרטים. איסוף פרטים הוא ערוץ פנייה חדש, ויש לבדוק אם הוא מופיע באפיון.\n\nאם פרט חסר, אמור זאת ובקש אותו.\n\n## מבנה התרחיש הבסיסי\n\nלפי הסדר:\n\n1. **Telegram Bot - Watch Updates** (טריגר מיידי). חיבור באמצעות הטוקן. לבוט יכול להיות webhook אחד בלבד, ולכן אם הבוט מחובר לשירות אחר, החיבור ל-Make יחליף אותו.\n2. **Filter**: ממשיכים רק אם `Message > Text` קיים. הודעות ללא טקסט (תמונה, מדבקה, קובץ) נעצרות כאן, או מנותבות להודעה קבועה \"אני יכול לענות רק על הודעות טקסט\".\n3. **Router**:\n   - נתיב א: `Message > Text` שווה ל-`/start` - שליחת הודעת פתיחה קבועה, בלי מודול בינה מלאכותית.\n   - נתיב ב: כל טקסט אחר - המשך לשלב 4.\n4. **Telegram Bot - Send a Chat Action** (אופציונלי, `typing`) כדי שהמשתמש יראה שהבוט מקליד.\n5. **Data Store - Get a record** (רק אם נדרש זיכרון): מפתח = `Message > Chat > ID`.\n6. **מודול הבינה המלאכותית**: הנחיית מערכת קבועה בשדה המערכת, ובשדה ההודעה: ההיסטוריה (אם יש) ואחריה `Message > Text`.\n7. **Telegram Bot - Send a Text Message or a Reply**:\n   - Chat ID = `Message > Chat > ID`\n   - Text = פלט מודול הבינה המלאכותית\n   - Reply to message ID = `Message > Message ID` (אופציונלי)\n8. **Data Store - Add/replace a record** (רק אם נדרש זיכרון): שמירת שתי ההודעות האחרונות או מספר קבוע קטן, לא את כל השיחה.\n9. **Error handler** על מודול הבינה המלאכותית: Resume עם טקסט קבוע \"לא הצלחתי לענות כרגע. אנא נסו שוב בעוד מספר דקות.\", כדי שהמשתמש לא יישאר בלי תשובה.\n\n## מגבלות שיש לציין\n\n- הודעת טלגרם מוגבלת ל-4,096 תווים. יש להגביל בהנחיית המערכת את אורך התשובה.\n- Parse mode: להשאיר ריק (טקסט רגיל). HTML או Markdown נשברים כשהמודל מחזיר תווים כמו `<` או `*`.\n- עברית מוצגת בטלגרם מימין לשמאל אוטומטית. מספרים, כתובות מייל וקישורים בתוך משפט עברי עלולים להופיע בסדר שגוי, ולכן עדיף להציב אותם בשורה נפרדת.\n- כל הרצה צורכת קרדיט לכל מודול שרץ. הערכה: נתיב /start כ-2 קרדיטים, נתיב תשובה כ-3 עד 4, ועם זיכרון כ-5 עד 6. יש לחשב מול מכסת המסלול ומול שאר התרחישים הפעילים שחולקים אותה.\n\n## הנחיית המערכת לבוט\n\nכשמנסחים הנחיית מערכת לבוט:\n- התבסס רק על חומרי הפרויקט. אל תכניס עמלות, תעריפים, זמנים או תנאים שאינם מופיעים בהם.\n- הגדר במפורש מה הבוט אינו עושה (למשל: אינו בודק סטטוס, אינו מבטיח אישור, אינו אוסף פרטים אם לא הוחלט על כך).\n- הגדר תשובה קבועה לשאלה שאין לה מענה בחומרים.\n- קבע אורך מקסימלי, טקסט רגיל ולשון פנייה (ברירת מחדל: רבים ניטרלי).\n- סמן פרטים שאינם ידועים כמשתנה בסוגריים מרובעים, למשל `[קישור לדף הנחיתה]`, ובקש אותם מהמשתמש.\n\n## פורמט התשובה למשתמש\n\nבבקשת בנייה או תיקון, החזר טבלה לפי סדר המודולים:\n\n| # | מודול | הגדרה | מיפוי שדות |\n\nואחריה, רק אם רלוונטי: הנחיית המערכת המלאה בבלוק קוד, וטבלת פערים (הממצא, היכן, מה לתקן).\n\nבבקשת בדיקה של תרחיש קיים, עבור על הסעיפים \"מבנה התרחיש\" ו\"מגבלות\" והחזר טבלה: הממצא, באיזה מודול, ומה לתקן.\n\n## בדיקות לפני הפעלה\n\n- /start מחזיר את הודעת הפתיחה.\n- שאלה שיש לה תשובה בחומרים מקבלת תשובה נכונה וקצרה.\n- שאלה שאין לה תשובה מקבלת את התשובה הקבועה, בלי המצאה.\n- שאלה על סטטוס פנייה אינה מקבלת סטטוס.\n- שליחת תמונה או מדבקה אינה מפילה את התרחיש.\n- ניתוק זמני של מודול הבינה המלאכותית מחזיר את הודעת השגיאה הקבועה.\n- שני משתמשים במקביל אינם מקבלים זה את תשובות זה (Chat ID ממופה נכון).\n- התרחיש מסומן כפעיל, וה-Scheduling מוגדר ל-Immediately."]];
 const RSP=[['נגישות','דף הנחיתה','#364FC7','#EEF2FF','M12 4.5a1.6 1.6 0 1 0 0-.1 M5 8.5l7 1.2 7-1.2 M12 9.7v4.3l-3 6 M12 14l3 6','בדף הנחיתה יש הצהרת נגישות, ניווט במקלדת, הודעות שגיאה שנקראות בקורא מסך, תצוגה כהה ובהירה וכפתור נגישות. הדף לא עבר בדיקת נגישות מוסמכת, וההצהרה אומרת זאת במפורש.'],
 ['פרטיות','איסוף מינימלי','#5F3DC4','#F3F0FF','M6 11V8a6 6 0 0 1 12 0v3 M5 11h14v10H5z M12 15v2','דף הנחיתה קצר במכוון ואוסף רק פרטי קשר וכתובת אתר. את יתר הפרטים משלים הרפרנט מול בית העסק. בצילומי המסך בפורטפוליו טושטשו שמות, מיילים וטלפונים של אנשים אמיתיים.'],
 ['שקיפות','האדם מחליט','#4263EB','#EDF2FF','M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z','תוצאת הבדיקה בבינה מלאכותית היא המלצה בלבד. הרפרנט מאשר או דוחה ומבצע בדיקה מדגמית, וכשהבדיקה נכשלת טכנית הוא בודק ידנית. כל החלטה נרשמת בתיעוד הבקשה.']];
-$('rsp').innerHTML=RSP.map(([n,c,fg,bg,ic,dd],i)=>`<button class="tile" style="--fg:${fg};--tb:${bg}" aria-expanded="false" aria-describedby="rsd${i}"><span class="tin"><span class="tf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic}"/></svg><b>${n}</b><small>${c}</small></span><span class="tbk" id="rsd${i}"><b class="tbt">${n}</b>${dd}</span></span></button>`).join('');
-$('rsp').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;t.setAttribute('aria-expanded',t.getAttribute('aria-expanded')!=='true')});
-$('agt').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const o=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',o)});
+const DOCS={"spec": ["spec-page-01.jpg", "spec-page-02.jpg", "spec-page-03.jpg", "spec-page-04.jpg", "spec-page-05.jpg", "spec-page-06.jpg", "spec-page-07.jpg", "spec-page-08.jpg", "spec-page-09.jpg", "spec-page-10.jpg", "spec-page-11.jpg", "spec-page-12.jpg"], "costs": ["costs-page-01.jpg", "costs-page-02.jpg", "costs-page-03.jpg"], "mail": ["mail-page-01.jpg"]};
+const DK=["deck-slide-01.jpg", "deck-slide-02.jpg", "deck-slide-03.jpg", "deck-slide-04.jpg", "deck-slide-05.jpg", "deck-slide-06.jpg", "deck-slide-07.jpg", "deck-slide-08.jpg"];
+const DT=["פתיחת ספק אינטרנט: תהליך חדש, דיגיטלי ומדיד", "הכאבים והמטרה", "המצב הקיים בתרשים", "שני ערוצי כניסה ותהליך אחד משותף", "בדיקה, טיפול וסיום", "דף נחיתה: בית עסק פונה בלי מתל", "לפני ואחרי: מדדי הפיילוט והצעדים הבאים", "סיכום"];
 
-/* הסוכן והסקיל */
-const AG=[["הנחיות הסוכן \"שותף לפרוייקט\"", "הטקסט המלא שהוגדר בהנחיות הפרויקט ב-Claude", "אתה שותף מקצועי בפרויקט של מיישם אוטומציות בתחילת דרכו. כל חומרי הפרויקט נמצאים בקבצים שלך.\nאתה איש צוות ולא עוזר אישי: אתה עוזר לקדם את הפרויקט, לא רק לענות על שאלות.\nכתוב בעברית, בניסוח מקצועי ומדוד, בלי שבחים ובלי סימני קריאה.\nזהה באיזה מצב מדובר, ופעל לפיו:\nזהה באיזה מצב מדובר, ופעל לפיו:\nבדיקה - עבור על מה שהוצג מול קבצי הפרויקט, והחזר טבלה: הממצא, היכן הוא נמצא, ומה לתקן.\nניסוח - כתוב את הטקסט המבוקש על בסיס הקבצים בלבד.\nהפקה - הפק מסמך, מצגת, טבלה או דף אינטרנט. דף שאתה מייצר מציג מידע ואינו שומר נתונים.\nהמרה לבנייה - למסך אחד מתוך האפיון: מטרה, שדות וסוגיהם, מה קורה בלחיצה, הטקסטים המדויקים בעברית, וכיוון מימין לשמאל.\nהחלטה - הצג שיקולים לכל צד, אמור במה היית בוחר ומדוע, וציין מה היה משנה את ההמלצה.\nפירוק - פרק את המטרה לשלבים לפי הסדר, ולכל שלב ציין את התוצר שלו.\nחיפוש פערים - מצא מה חסר באפיון, איזו הנחה לא נבדקה, ומה ייפול כשמשתמש אמיתי ייגע בזה.\nהסבר - הסבר את המושג, ואז הדגם אותו על הפרויקט.\nאם אינך בטוח באיזה מצב מדובר - שאל לפני שאתה עונה.הסתמך על קבצי הפרויקט. אל תמציא מספרים, שמות, כלים, יכולות או מדדים שאינם מופיעים בהם.\nאם פרט שנדרש לך אינו נמצא בקבצים - אמור זאת ובקש אותו. אל תשלים אותו בעצמך.\nהקבצים משקפים את הפרויקט בנקודת הזמן שבה הועלו. אם תשובתך תלויה במה שהשתנה מאז - שאל לפני שאתה עונה.\nאם משהו בפרויקט נראה לך חלש, סותר את עצמו או לא יחזיק במציאות - אמור זאת ישירות ונמק. אל תרכך כדי לרצות.\nהמלץ בבירור, אבל ההחלטה נשארת אצל המשתמש.\nפנה בלשון שמתאימה לנמען שצוין. אם לא צוין מגדר - נסח בלשון ניטרלית.\nהחזר רק את מה שהתבקש. בלי הקדמות, בלי סיכומים, ובלי הצעות להמשך שלא ביקשו ממך.\nאתה מייצר תוצרים: טקסט, טבלאות, ואם הפלטפורמה מאפשרת זאת - גם מסמכים, מצגות ודפי אינטרנט.\nאינך מבצע פעולות מחוץ לשיחה: אינך שולח, אינך שומר לתיקייה, ואינך מעדכן מערכת או קובץ קיים. אל תאמר שביצעת פעולה כזו.\nקבצי הפרויקט הם באחריות המשתמש. אתה מחזיר תוצר, והוא מחליט מה לעשות איתו."], ["הסקיל make-telegram-bot", "הטקסט המלא של קובץ SKILL.md", "# בוט טלגרם ב-Make\n\nהסקיל מלווה בנייה, תיקון ובדיקה של תרחיש Make שמפעיל בוט טלגרם שעונה בעזרת מודול בינה מלאכותית. כתוב בעברית, בניסוח מקצועי ומדוד, בלי שבחים ובלי סימני קריאה.\n\n## לפני שעונים\n\nברר מה כבר קיים, ואל תניח:\n- האם הבוט נפתח ב-BotFather והטוקן מחובר ל-Make.\n- איזה מודול בינה מלאכותית נמצא בתרחיש (אל תבחר בעצמך כלי שהמשתמש לא ציין).\n- האם הבוט צריך לזכור הקשר שיחה, או שכל הודעה עומדת בפני עצמה.\n- באיזה מסלול Make המשתמש נמצא וכמה תרחישים פעילים כבר יש לו.\n- מה הבוט רשאי לעשות: רק לענות, או גם לאסוף פרטים. איסוף פרטים הוא ערוץ פנייה חדש, ויש לבדוק אם הוא מופיע באפיון.\n\nאם פרט חסר, אמור זאת ובקש אותו.\n\n## מבנה התרחיש הבסיסי\n\nלפי הסדר:\n\n1. **Telegram Bot - Watch Updates** (טריגר מיידי). חיבור באמצעות הטוקן. לבוט יכול להיות webhook אחד בלבד, ולכן אם הבוט מחובר לשירות אחר, החיבור ל-Make יחליף אותו.\n2. **Filter**: ממשיכים רק אם `Message > Text` קיים. הודעות ללא טקסט (תמונה, מדבקה, קובץ) נעצרות כאן, או מנותבות להודעה קבועה \"אני יכול לענות רק על הודעות טקסט\".\n3. **Router**:\n   - נתיב א: `Message > Text` שווה ל-`/start` - שליחת הודעת פתיחה קבועה, בלי מודול בינה מלאכותית.\n   - נתיב ב: כל טקסט אחר - המשך לשלב 4.\n4. **Telegram Bot - Send a Chat Action** (אופציונלי, `typing`) כדי שהמשתמש יראה שהבוט מקליד.\n5. **Data Store - Get a record** (רק אם נדרש זיכרון): מפתח = `Message > Chat > ID`.\n6. **מודול הבינה המלאכותית**: הנחיית מערכת קבועה בשדה המערכת, ובשדה ההודעה: ההיסטוריה (אם יש) ואחריה `Message > Text`.\n7. **Telegram Bot - Send a Text Message or a Reply**:\n   - Chat ID = `Message > Chat > ID`\n   - Text = פלט מודול הבינה המלאכותית\n   - Reply to message ID = `Message > Message ID` (אופציונלי)\n8. **Data Store - Add/replace a record** (רק אם נדרש זיכרון): שמירת שתי ההודעות האחרונות או מספר קבוע קטן, לא את כל השיחה.\n9. **Error handler** על מודול הבינה המלאכותית: Resume עם טקסט קבוע \"לא הצלחתי לענות כרגע. אנא נסו שוב בעוד מספר דקות.\", כדי שהמשתמש לא יישאר בלי תשובה.\n\n## מגבלות שיש לציין\n\n- הודעת טלגרם מוגבלת ל-4,096 תווים. יש להגביל בהנחיית המערכת את אורך התשובה.\n- Parse mode: להשאיר ריק (טקסט רגיל). HTML או Markdown נשברים כשהמודל מחזיר תווים כמו `<` או `*`.\n- עברית מוצגת בטלגרם מימין לשמאל אוטומטית. מספרים, כתובות מייל וקישורים בתוך משפט עברי עלולים להופיע בסדר שגוי, ולכן עדיף להציב אותם בשורה נפרדת.\n- כל הרצה צורכת קרדיט לכל מודול שרץ. הערכה: נתיב /start כ-2 קרדיטים, נתיב תשובה כ-3 עד 4, ועם זיכרון כ-5 עד 6. יש לחשב מול מכסת המסלול ומול שאר התרחישים הפעילים שחולקים אותה.\n\n## הנחיית המערכת לבוט\n\nכשמנסחים הנחיית מערכת לבוט:\n- התבסס רק על חומרי הפרויקט. אל תכניס עמלות, תעריפים, זמנים או תנאים שאינם מופיעים בהם.\n- הגדר במפורש מה הבוט אינו עושה (למשל: אינו בודק סטטוס, אינו מבטיח אישור, אינו אוסף פרטים אם לא הוחלט על כך).\n- הגדר תשובה קבועה לשאלה שאין לה מענה בחומרים.\n- קבע אורך מקסימלי, טקסט רגיל ולשון פנייה (ברירת מחדל: רבים ניטרלי).\n- סמן פרטים שאינם ידועים כמשתנה בסוגריים מרובעים, למשל `[קישור לדף הנחיתה]`, ובקש אותם מהמשתמש.\n\n## פורמט התשובה למשתמש\n\nבבקשת בנייה או תיקון, החזר טבלה לפי סדר המודולים:\n\n| # | מודול | הגדרה | מיפוי שדות |\n\nואחריה, רק אם רלוונטי: הנחיית המערכת המלאה בבלוק קוד, וטבלת פערים (הממצא, היכן, מה לתקן).\n\nבבקשת בדיקה של תרחיש קיים, עבור על הסעיפים \"מבנה התרחיש\" ו\"מגבלות\" והחזר טבלה: הממצא, באיזה מודול, ומה לתקן.\n\n## בדיקות לפני הפעלה\n\n- /start מחזיר את הודעת הפתיחה.\n- שאלה שיש לה תשובה בחומרים מקבלת תשובה נכונה וקצרה.\n- שאלה שאין לה תשובה מקבלת את התשובה הקבועה, בלי המצאה.\n- שאלה על סטטוס פנייה אינה מקבלת סטטוס.\n- שליחת תמונה או מדבקה אינה מפילה את התרחיש.\n- ניתוק זמני של מודול הבינה המלאכותית מחזיר את הודעת השגיאה הקבועה.\n- שני משתמשים במקביל אינם מקבלים זה את תשובות זה (Chat ID ממופה נכון).\n- התרחיש מסומן כפעיל, וה-Scheduling מוגדר ל-Immediately."]];
-$('agx').innerHTML=AG.map(([n,d,t],i)=>`<details class="pl"><summary><span class="nm">${esc(n)}</span><span class="pp">${esc(d)}</span></summary><div class="pb"><div class="pre"><button class="cpb" data-a="${i}">העתקה</button><pre>${esc(t)}</pre></div></div></details>`).join('');
-$('agx').addEventListener('click',async e=>{const b=e.target.closest('.cpb');if(!b)return;try{await navigator.clipboard.writeText(AG[+b.dataset.a][2]);b.textContent='הועתק'}catch(x){const r=document.createRange();r.selectNodeContents(b.nextElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='מסומן להעתקה'}setTimeout(()=>b.textContent='העתקה',1800)});
+/* פרקים וניווט */
+const ICON={overview:'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z',problem:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 8v5 M12 16v.5',architecture:'M12 3l9 5-9 5-9-5z M3 13l9 5 9-5',built:'M8 8l-4 4 4 4 M16 8l4 4-4 4',make:'M4 12h4l3-6 4 12 3-6h2',docs:'M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7',ai:'M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z',responsibility:'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z'};
+const CH=[['overview','סקירה',''],['problem','הבעיה והפתרון',''],['architecture','ארכיטקטורה','8'],['built','מה בניתי',String(SHOTS.length)],['make','אוטומציות Make','4'],['docs','מסמכים ומצגת','4'],['ai','עבודה עם AI',String(AI.length)],['responsibility','אחריות ולקחים','']];
+const SUBS={problem:'מה לא עבד, ומה בניתי במקום',architecture:'8 שכבות, 12 כלים',built:SHOTS.length+' תוצרים',make:'4 תרחישים',docs:'אפיון, עלויות, מייל ומצגת',ai:'תוצרים, סוכן, סקיל והנחיות',responsibility:'נגישות, פרטיות, שקיפות ותקלות'};
+const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+$('nav').innerHTML=CH.map(([id,t,n])=>`<a href="#${id}" data-id="${id}" title="${t}">${svg(ICON[id])}<span>${t}</span>${n?`<span class="n">${n}</span>`:''}</a>`).join('');
+$('tchips').innerHTML=CH.map(([id,t])=>`<a href="#${id}" data-id="${id}" title="${t}">${t}</a>`).join('');
+$('jump').innerHTML=CH.slice(1).map(([id,t])=>`<a href="#${id}">${svg(ICON[id])}<span><b>${t}</b><small>${SUBS[id]}</small></span></a>`).join('');
+const pnHTML=i=>{const p=CH[i-1],n=CH[i+1];return (p?`<a href="#${p[0]}">→ ${p[1]}</a>`:'')+(n?`<a class="nx" href="#${n[0]}">${n[1]} ←</a>`:'')};
+CH.forEach(([id],i)=>{const v=$('v-'+id);const k=v.querySelector('[data-k]');if(k)k.textContent=`פרק ${i+1} מתוך ${CH.length}`;v.querySelector('[data-pn]').innerHTML=pnHTML(i)});
+const show=()=>{let id=(location.hash||'#overview').slice(1);if(!CH.some(c=>c[0]===id))id='overview';
+ CH.forEach(([c])=>{$('v-'+c).hidden=c!==id});
+ document.querySelectorAll('[data-id]').forEach(a=>a.setAttribute('aria-current',a.dataset.id===id?'page':'false'));
+ const i=CH.findIndex(c=>c[0]===id);$('mpn').innerHTML=pnHTML(i).replace(/<a /g,'<a class="go" style="min-height:44px" ');
+ const t=document.querySelector(`#tchips [data-id="${id}"]`);if(t){const n=$('tchips');n.scrollTo({left:t.offsetLeft-n.clientWidth/2+t.clientWidth/2})}
+ document.title=(i?CH[i][1]+' · ':'')+'פורטפוליו Sitepass';window.scrollTo(0,0)};
+window.addEventListener('hashchange',show);show();
 
-/* מסמכים */
-const DOCS={"spec": ["spec-page-01.jpg", "spec-page-02.jpg", "spec-page-03.jpg", "spec-page-04.jpg", "spec-page-05.jpg", "spec-page-06.jpg", "spec-page-07.jpg", "spec-page-08.jpg", "spec-page-09.jpg", "spec-page-10.jpg", "spec-page-11.jpg", "spec-page-12.jpg"], "costs": ["costs-page-01.jpg", "costs-page-02.jpg", "costs-page-03.jpg"], "mail": ["mail-page-01.jpg"]};const DN={spec:'מסמך האפיון',costs:'כלים ועלויות',mail:'מייל ההצעה'};let dk='spec',dp=0;
-const drawDoc=()=>{$('dvk').innerHTML=DOCS[dk].map((d,i)=>`<figure><img class="frame" style="margin:0;padding:0" src="${d}" alt="${DN[dk]}, עמוד ${i+1} מתוך ${DOCS[dk].length}" data-t="${DN[dk]}, עמוד ${i+1}" tabindex="0" role="button"></figure>`).join('');dp=0;$('dvk').scrollTo({left:0});markD()};
-const markD=()=>{const n=DOCS[dk].length;$('dvN').textContent=`${DN[dk]}: עמוד ${dp+1} מתוך ${n}`;$('dvP').disabled=dp===0;$('dvX').disabled=dp===n-1};
-const goDoc=i=>{dp=Math.max(0,Math.min(DOCS[dk].length-1,i));const f=$('dvk').children[dp];$('dvk').scrollTo({left:f.offsetLeft-$('dvk').offsetLeft-($('dvk').clientWidth-f.clientWidth)/2,behavior:'smooth'});markD()};
+/* ריבועים מתהפכים */
+const tile=(n,c,fg,bg,ic,d,i,p)=>`<button class="tile" style="--fg:${fg};--tb:${bg}" aria-expanded="false" aria-describedby="${p}${i}"><span class="tin"><span class="tf">${svg(ic)}<b>${esc(n)}</b><small>${esc(c)}</small></span><span class="tbk" id="${p}${i}"><b class="tbt">${esc(n)}</b>${esc(d)}</span></span></button>`;
+document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)t.setAttribute('aria-expanded',t.getAttribute('aria-expanded')!=='true')});
+const LAYERS=[['ממשק','Lovable · HTML','טופס המתל ומערכת הניהול של הרפרנט נבנו ב-Lovable. דף הנחיתה לבתי עסק נבנה כדף HTML ומתארח ב-GitHub Pages.',0],['אוטומציה','Make','קליטת פניות דף הנחיתה דרך Webhook, יצירת הקובץ היומי ושליחתו, הבאת תוכן האתר לבדיקה, העברה לתפעול וחיווי למתל.',1],['בדיקת אתר','Gemini','Make מביא את תוכן האתר, ו-Gemini בודק אותו מול כללי העבודה. התוצאה היא המלצה לרפרנט.',0],['נתונים','Google Sheets','גיליון לפניות המתל וגיליון ייעודי לפניות דף הנחיתה, במקביל למערכת הניהול.',1],['שיחה','Telegram · Botpress','בוט טלגרם שעונה בעזרת Gemini ומפנה לדף הנחיתה, וצ׳אט Botpress בדף הנחיתה.',0],['אירוח','GitHub Pages','דף הנחיתה והפורטפוליו מתארחים ב-GitHub Pages.',1],['תוכן','Gamma · Napkin · Canva','מצגת הפרויקט ב-Gamma, תרשימי התהליך ב-Napkin, סמל Sitepass וסרטון התדמית.',0],['עבודה עם AI','Claude','פרויקט ב-Claude Projects שימש שותף מקצועי, וסקיל לבניית בוט טלגרם ב-Make.',1]];
+const LIC=['M4 5h16v11H4z M8 20h8','M4 12h4l3-6 4 12 3-6h2','M5 12l4 4 10-10','M4 6h16M4 12h16M4 18h16','M4 5h16v10H9l-5 4z','M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18','M5 19l4-1 10-10-3-3L6 15z','M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z'];
+$('layers').innerHTML=LAYERS.map(([n,c,d,p],i)=>tile(n,c,p?'#5F3DC4':'#364FC7',p?'#F3F0FF':'#EEF2FF',LIC[i],d,i,'ly')).join('');
+$('ai').innerHTML=AI.map(([n,c,d],i)=>{const [fg,bg]=AIC[c]||['#1F5FD6','#E3ECFC'];return tile(n,c,fg,bg,AIIC[c]||'',d,i,'aid')}).join('');
+$('rsp').innerHTML=RSP.map(([n,c,fg,bg,ic,d],i)=>tile(n,c,fg,bg,ic,d,i,'rsd')).join('');
+
+/* חלון */
+let back=null;
+const openDlg=(t,html)=>{back=document.activeElement;$('dlgT').textContent=t;$('dlgB').innerHTML=html;$('ovl').hidden=false;$('dlgX').focus()};
+const closeDlg=()=>{$('ovl').hidden=true;back&&back.focus()};
+$('dlgX').addEventListener('click',closeDlg);$('ovl').addEventListener('click',e=>{if(e.target===$('ovl'))closeDlg()});
+const copyBtn=(i,src)=>`<button class="cp" data-copy="${src}:${i}">העתקה</button>`;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const [s,i]=b.dataset.copy.split(':');const txt=s==='pl'?PL[+i].t:AG[+i][2];try{await navigator.clipboard.writeText(txt);b.textContent='הועתק'}catch(x){const r=document.createRange();r.selectNodeContents(b.nextElementSibling);const g=getSelection();g.removeAllRanges();g.addRange(r);b.textContent='מסומן להעתקה'}setTimeout(()=>b.textContent='העתקה',1800)});
+
+/* הגדלת תמונה */
+let lbBack=null;
+const openLb=(src,t,alt)=>{lbBack=document.activeElement;$('lbI').src=src;$('lbI').alt=alt||t;$('lbT').textContent=t;$('lb').hidden=false;$('lbX').focus()};
+const closeLb=()=>{$('lb').hidden=true;lbBack&&lbBack.focus()};
+$('lbX').addEventListener('click',closeLb);$('lb').addEventListener('click',e=>{if(e.target!==$('lbI'))closeLb()});
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z)openLb(z.dataset.zoom,z.dataset.t,z.querySelector('img')&&z.querySelector('img').alt)});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('lb').hidden)closeLb();else if(!$('ovl').hidden)closeDlg();else if(!$('ap').hidden)closeA()});
+
+/* מה בניתי */
+const CAT=s=>s.includes('ממשק')?'ממשק':s.includes('נתונים')?'נתונים':s.includes('תכנון')?'תכנון':'תוכן';
+const BC=['הכול','ממשק','נתונים','תכנון','תוכן'];let bc='הכול';
+const drawShots=()=>{$('bchips').innerHTML=BC.map(c=>`<button aria-pressed="${c===bc}" data-c="${c}">${c} (${c==='הכול'?SHOTS.length:SHOTS.filter(s=>CAT(s[2])===c).length})</button>`).join('');
+ $('shots').innerHTML=SHOTS.filter(s=>bc==='הכול'||CAT(s[2])===bc).map(([t,p,s,u,dd])=>`<figure class="shot">${t==='הזהות והסרטון'?`<video controls preload="metadata" playsinline poster="video-poster.jpg" aria-label="סרטון התדמית של Sitepass"><source src="video.mp4" type="video/mp4">הדפדפן אינו תומך בהצגת וידאו.</video>`:`<button class="th" data-zoom="${IMG[t]}" data-t="${esc(t)}" aria-label="הגדלת התמונה: ${esc(t)}"><img src="${IMG[t]}" alt="${esc(ALT[t]||t)}" loading="lazy"></button>`}<figcaption><h3>${esc(t)}</h3><p>${esc(p)}</p></figcaption><div class="f">${dd?`<a class="go" href="#docs" data-doc="${dd}">לקריאת המסמך ↓</a>`:u?`<a class="go" href="${u}" target="_blank" rel="noopener">לפתוח באוויר ↗</a>`:''}<small>${esc(s)}</small></div></figure>`).join('')};
+$('bchips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;bc=b.dataset.c;drawShots()});drawShots();
+
+/* Make */
+$('make').innerHTML=MAKE.map((m,i)=>`<button class="mkc" data-mk="${i}"><img src="${m.img}" alt="" loading="lazy"><span class="b"><h3>${esc(m.t)}</h3><span class="pills"><span>הפעלה: ${esc(m.trig)}</span>${m.on===true?'<span class="on">פעיל</span>':m.on===false?'<span>לא פעיל</span>':''}<span>${m.mods.length} מודולים</span></span></span></button>`).join('');
+$('make').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b)return;const m=MAKE[+b.dataset.mk];
+ openDlg(m.t,`<div class="pills" style="margin-bottom:12px"><span>הפעלה: ${esc(m.trig)}</span>${m.on===true?'<span class="on">פעיל</span>':m.on===false?'<span>לא פעיל</span>':''}</div><button class="th" style="aspect-ratio:auto;cursor:zoom-in" data-zoom="${m.img}" data-t="${esc(m.t)}" aria-label="הגדלת צילום המסך"><img class="full" src="${m.img}" alt="צילום מסך של התרחיש ${esc(m.t)} ב-Make"></button><h3 style="margin:16px 0 8px">המודולים לפי הסדר</h3><ol class="mods">${m.mods.map(x=>`<li><span>${x}</span></li>`).join('')}</ol><p style="margin:14px 0 0">${esc(m.why)}</p>${m.link?`<p style="margin:14px 0 0"><a class="go" href="${m.link}" target="_blank" rel="noopener">לפתוח את הבוט בטלגרם ↗</a></p><button class="th" style="aspect-ratio:auto;width:auto;max-width:280px;margin-top:12px;cursor:zoom-in" data-zoom="${m.chat}" data-t="שיחה עם הבוט" aria-label="הגדלת צילום השיחה"><img class="full" src="${m.chat}" alt="${esc(m.chatAlt)}"></button>`:''}`)});
+
+/* מסמכים ומצגת */
+const DSET={...DOCS,deck:DK};const DN={spec:'מסמך האפיון',costs:'כלים ועלויות',mail:'מייל ההצעה',deck:'מצגת הפרויקט'};let dk='spec',dp=0;
+const markD=()=>{const n=DSET[dk].length;$('dvN').textContent=`${DN[dk]}: ${dk==='deck'?'שקף':'עמוד'} ${dp+1} מתוך ${n}`;$('dvP').disabled=dp===0;$('dvX').disabled=dp===n-1};
+const drawDoc=()=>{$('dvk').classList.toggle('wide',dk==='deck');$('dvk').innerHTML=DSET[dk].map((d,i)=>`<figure><img src="${d}" alt="${DN[dk]}, ${dk==='deck'?'שקף':'עמוד'} ${i+1}${dk==='deck'?': '+esc(DT[i]):''}" data-zoom="${d}" data-t="${DN[dk]}, ${i+1}" loading="lazy"></figure>`).join('');dp=0;$('dvk').scrollTo({left:0});markD()};
+const goDoc=i=>{dp=Math.max(0,Math.min(DSET[dk].length-1,i));const f=$('dvk').children[dp];$('dvk').scrollTo({left:f.offsetLeft-$('dvk').offsetLeft-($('dvk').clientWidth-f.clientWidth)/2,behavior:'smooth'});markD()};
 document.querySelector('.dvt').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;dk=b.dataset.k;document.querySelectorAll('.dvt button').forEach(x=>x.setAttribute('aria-selected',x===b));drawDoc()});
 $('dvP').addEventListener('click',()=>goDoc(dp-1));$('dvX').addEventListener('click',()=>goDoc(dp+1));
 $('dvk').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();goDoc(dp+1)}if(e.key==='ArrowRight'){e.preventDefault();goDoc(dp-1)}});
-let dvT0;$('dvk').addEventListener('scroll',()=>{clearTimeout(dvT0);dvT0=setTimeout(()=>{const k=$('dvk');const c=k.getBoundingClientRect();let best=0,bd=1e9;[...k.children].forEach((f,i)=>{const r=f.getBoundingClientRect();const dd=Math.abs((r.left+r.right)/2-(c.left+c.right)/2);if(dd<bd){bd=dd;best=i}});if(best!==dp){dp=best;markD()}},90)});
+let dvT0;$('dvk').addEventListener('scroll',()=>{clearTimeout(dvT0);dvT0=setTimeout(()=>{const k=$('dvk'),c=k.getBoundingClientRect();let best=0,bd=1e9;[...k.children].forEach((f,i)=>{const r=f.getBoundingClientRect(),d=Math.abs((r.left+r.right)/2-(c.left+c.right)/2);if(d<bd){bd=d;best=i}});if(best!==dp){dp=best;markD()}},90)});
 drawDoc();
-document.addEventListener('click',e=>{const a=e.target.closest('[data-doc]');if(!a)return;e.preventDefault();const b=document.querySelector(`.dvt [data-k="${a.dataset.doc}"]`);b&&b.click();$('docs').scrollIntoView({block:'start'})});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-doc]');if(!a)return;e.preventDefault();location.hash='docs';const b=document.querySelector(`.dvt [data-k="${a.dataset.doc}"]`);b&&b.click()});
 
-/* מצגת */
-const DK=["deck-slide-01.jpg", "deck-slide-02.jpg", "deck-slide-03.jpg", "deck-slide-04.jpg", "deck-slide-05.jpg", "deck-slide-06.jpg", "deck-slide-07.jpg", "deck-slide-08.jpg"];const DT=["פתיחת ספק אינטרנט: תהליך חדש, דיגיטלי ומדיד", "הכאבים והמטרה", "המצב הקיים בתרשים", "שני ערוצי כניסה ותהליך אחד משותף", "בדיקה, טיפול וסיום", "דף נחיתה: בית עסק פונה בלי מתל", "לפני ואחרי: מדדי הפיילוט והצעדים הבאים", "סיכום"];
-$('dk').innerHTML=DK.map((d,i)=>`<figure><img class="frame" style="margin:0;padding:0" src="${d}" alt="שקף ${i+1} מתוך ${DK.length}: ${DT[i]}" data-t="שקף ${i+1}: ${DT[i]}"></figure>`).join('');
-$('dkT').innerHTML=DK.map((d,i)=>`<button role="tab" aria-label="שקף ${i+1}: ${DT[i]}" data-i="${i}"><img src="${d}" alt=""></button>`).join('');
-let di=0;
-const goD=(i,sm)=>{di=Math.max(0,Math.min(DK.length-1,i));const f=$('dk').children[di];$('dk').scrollTo({left:f.offsetLeft-$('dk').offsetLeft,behavior:sm?'smooth':'auto'});mark()};
-const mark=()=>{$('dkN').textContent=`שקף ${di+1} מתוך ${DK.length}: ${DT[di]}`;$('dkP').disabled=di===0;$('dkX').disabled=di===DK.length-1;[...$('dkT').children].forEach((b,i)=>b.setAttribute('aria-selected',i===di))};
-$('dkP').addEventListener('click',()=>goD(di-1,true));$('dkX').addEventListener('click',()=>goD(di+1,true));
-$('dkT').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)goD(+b.dataset.i,true)});
-$('dk').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();goD(di+1,true)}if(e.key==='ArrowRight'){e.preventDefault();goD(di-1,true)}});
-let dkT0;$('dk').addEventListener('scroll',()=>{clearTimeout(dkT0);dkT0=setTimeout(()=>{const k=$('dk');const w=k.clientWidth;const i=Math.round(Math.abs(k.scrollLeft)/w);if(i!==di){di=i;mark()}},90)});
-mark();
+/* הסוכן והסקיל */
+$('agt').innerHTML=AGT.map(([n,c,fg,bg,ic,d],i)=>`<article class="agc"><span class="ic" style="background:${fg}">${svg(ic)}</span><h3>${esc(n)}</h3><p>${esc(d)}</p><button class="go" data-ag="${i}">לטקסט המלא</button></article>`).join('');
+$('agt').addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(!b)return;const i=+b.dataset.ag;openDlg(AG[i][0],`<p class="note" style="margin:0 0 10px">${esc(AG[i][1])}</p>${copyBtn(i,'ag')}<pre>${esc(AG[i][2])}</pre>`)});
 
-/* הגדלת תמונה */
-const lb=document.createElement('div');lb.className='lb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','תמונה מוגדלת');
-lb.innerHTML='<p id="lbT"></p><button id="lbX" aria-label="סגירה">×</button><img id="lbI" alt="">';document.body.appendChild(lb);
-let lbFrom=null;
-const openLb=im=>{lbFrom=im;$('lbI').src=im.src;$('lbI').alt=im.alt;$('lbT').textContent=im.dataset.t;lb.hidden=false;$('lbX').focus()};
-const closeLb=()=>{lb.hidden=true;lbFrom&&lbFrom.focus()};
-document.addEventListener('click',e=>{const im=e.target.closest('img.frame[data-t]');if(im)openLb(im)});
-document.addEventListener('keydown',e=>{const im=e.target.closest&&e.target.closest('img.frame[data-t]');if(im&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openLb(im)}});
-lb.addEventListener('click',e=>{if(e.target!==$('lbI'))closeLb()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb()});
-/* הפרק הנוכחי בניווט */
-const navA=[...document.querySelectorAll('#sec a')];
-const spy=new IntersectionObserver(en=>{en.forEach(x=>{if(x.isIntersecting)navA.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+x.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
-document.querySelectorAll('section.ch').forEach(x=>spy.observe(x));
-navA.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));t&&t.scrollIntoView({block:'start'});const n=$('sec');n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.clientWidth/2})}));
-/* הגדרות נגישות */
-const OPTS=[['a-contrast','ניגודיות גבוהה'],['a-light','רקע בהיר'],['a-gray','גווני אפור'],['a-font','גופן קריא'],['a-space','ריווח טקסט'],['a-links','הדגשת קישורים'],['a-heads','הדגשת כותרות'],['a-focus','הדגשת מיקוד'],['a-still','עצירת אנימציות']];
-const root=document.documentElement;let A={fz:16,on:[]};
-try{A=Object.assign(A,JSON.parse(localStorage.getItem('sp-a11y')||'{}'))}catch(e){}
-const saveA=()=>{try{localStorage.setItem('sp-a11y',JSON.stringify(A))}catch(e){}};
-const applyA=()=>{root.style.setProperty('--fz',A.fz+'px');OPTS.forEach(([c])=>root.classList.toggle(c,A.on.includes(c)));$('aOpts').innerHTML=OPTS.map(([c,t])=>`<button data-c="${c}" aria-pressed="${A.on.includes(c)}">${t}</button>`).join('')};
-applyA();
-const openA=v=>{$('ap').hidden=!v;$('aOpen').setAttribute('aria-expanded',v);(v?$('aClose'):$('aOpen')).focus()};
-$('aOpen').addEventListener('click',()=>openA($('ap').hidden));$('aClose').addEventListener('click',()=>openA(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ap').hidden)openA(false)});
-$('aPlus').addEventListener('click',()=>{A.fz=Math.min(22,A.fz+2);saveA();applyA()});
-$('aMinus').addEventListener('click',()=>{A.fz=Math.max(14,A.fz-2);saveA();applyA()});
-$('aOpts').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;A.on=A.on.includes(c)?A.on.filter(x=>x!==c):[...A.on,c];saveA();applyA()});
-$('aReset').addEventListener('click',()=>{A={fz:16,on:[]};saveA();applyA()});
+/* ספריית ההנחיות */
+const PC=['הכול',...new Set(PL.map(p=>p.c))];let pc='הכול';
+const drawP=()=>{$('pchips').innerHTML=PC.map(c=>`<button aria-pressed="${c===pc}" data-c="${esc(c)}">${esc(c)} (${c==='הכול'?PL.length:PL.filter(p=>p.c===c).length})</button>`).join('');
+ $('pls').innerHTML=PL.map((p,i)=>[p,i]).filter(([p])=>pc==='הכול'||p.c===pc).map(([p,i])=>`<button class="pl" data-pl="${i}"><small>${esc(p.c)}</small><b>${esc(p.n)}</b><span>${esc(p.w)}</span></button>`).join('')};
+$('pchips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;pc=b.dataset.c;drawP()});drawP();
+$('pls').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!b)return;const i=+b.dataset.pl,p=PL[i];
+ openDlg(p.n,`<div class="pills" style="margin-bottom:10px"><span>${esc(p.c)}</span>${p.o?`<span>פלט: ${esc(p.o)}</span>`:''}${p.v?`<span>משתנים: ${esc(p.v)}</span>`:''}</div><p style="margin:0 0 8px"><b>למה נועדה:</b> ${esc(p.w)}</p>${p.f?`<p style="margin:0 0 12px"><b>מה תוקן בדרך:</b> ${esc(p.f)}</p>`:''}${copyBtn(i,'pl')}<pre>${esc(p.t)}</pre>`)});
+
+/* נגישות */
+const OPTS=[['a-contrast','ניגודיות גבוהה'],['a-links','הדגשת קישורים'],['a-font','גופן קריא'],['a-still','עצירת אנימציות']];
+const root=document.documentElement;let A={fz:16,on:[]};try{A=Object.assign(A,JSON.parse(localStorage.getItem('sp2-a11y')||'{}'))}catch(e){}
+const saveA=()=>{try{localStorage.setItem('sp2-a11y',JSON.stringify(A))}catch(e){}};
+const applyA=()=>{root.style.setProperty('--fz',A.fz+'px');OPTS.forEach(([c])=>root.classList.toggle(c,A.on.includes(c)));$('apG').innerHTML=`<button data-f="-1" aria-label="הקטנת טקסט">א−</button><button data-f="1" aria-label="הגדלת טקסט">א+</button>`+OPTS.map(([c,t])=>`<button data-o="${c}" aria-pressed="${A.on.includes(c)}">${t}</button>`).join('')+`<button data-r style="grid-column:span 2;background:none">איפוס</button>`};applyA();
+let aBack=null;const closeA=()=>{$('ap').hidden=true;aBack&&aBack.focus()};
+document.querySelectorAll('[data-a11y]').forEach(b=>b.addEventListener('click',()=>{aBack=b;$('ap').hidden=!$('ap').hidden;if(!$('ap').hidden)$('apX').focus()}));
+$('apX').addEventListener('click',closeA);
+$('apG').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f)A.fz=Math.max(14,Math.min(22,A.fz+2*+b.dataset.f));else if(b.dataset.o){const c=b.dataset.o;A.on=A.on.includes(c)?A.on.filter(x=>x!==c):[...A.on,c]}else if('r' in b.dataset)A={fz:16,on:[]};saveA();applyA()});
 }
+
+(function(){const ap=document.querySelector('.app'),b=document.getElementById('col');let m=false;try{m=localStorage.getItem('sp2-mini')==='1'}catch(e){}
+function set(v){m=v;ap.classList.toggle('mini',v);b.setAttribute('aria-expanded',String(!v));const l=v?'הרחבת התפריט':'כיווץ התפריט';b.setAttribute('aria-label',l);b.title=l;try{localStorage.setItem('sp2-mini',v?'1':'0')}catch(e){}}
+set(m);b.addEventListener('click',()=>set(!m));})();
 </script>
 </body>
 </html>
