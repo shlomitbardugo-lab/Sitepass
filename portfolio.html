@@ -229,8 +229,58 @@ main{grid-area:main;padding:28px clamp(16px,3vw,40px) 40px}
 </style>
 <section class="view" id="v-architecture" aria-labelledby="h-architecture" hidden>
   <div class="vh"><div><p class="k" data-k></p><h1 id="h-architecture">ארכיטקטורה</h1></div><div class="pn" data-pn></div></div>
-  <p class="lead" style="margin:0 0 16px">את הכלים בחרתי לפי השכבה שכל אחד משרת, בעדיפות לכלים ללא עלות. לחיצה על שכבה הופכת אותה.</p>
-  <div class="tiles big" id="layers"></div>
+  <p class="lead" style="margin:0 0 16px">מפת המערכת: מי פונה, מה מעבד את הפנייה, ואיפה היא נשמרת. את הכלים בחרתי בעדיפות לכלים ללא עלות. לחיצה על רכיב מציגה מה הוא עושה ולמה הוא מחובר.</p>
+  <style>
+  .am{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
+  .am-map{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+  .am-sc{overflow-x:auto}
+  .am-map svg{display:block;width:100%;min-width:640px;height:auto}
+  .am .col{font:500 13px Heebo,sans-serif;fill:var(--mute)}
+  .am .nd{cursor:pointer}
+  .am .nd rect{fill:#fff;stroke:#CBD0E6;stroke-width:1.5;transition:fill .2s,stroke .2s}
+  .am .nd text{font:500 14px Heebo,sans-serif;fill:var(--ink);pointer-events:none}
+  .am .nd text.s{font-size:11.5px;fill:var(--mute)}
+  .am .nd.ai rect{fill:#ECE8FD;stroke:#B9A9F2}
+  .am .nd.off rect{stroke-dasharray:5 4}
+  .am .nd:hover rect{stroke:var(--blue)}
+  .am .nd.sel rect{fill:#E8F0FE;stroke:var(--blue);stroke-width:2.5}
+  .am .nd:focus{outline:none}
+  .am .nd:focus-visible rect{stroke:var(--blue);stroke-width:3}
+  .am .ed{fill:none;stroke:#C9CDE2;stroke-width:1.6;marker-end:url(#amar);transition:stroke .2s,opacity .2s}
+  .am .ed.off{stroke-dasharray:5 4}
+  .am .ed.hi{stroke:var(--blue);stroke-width:2.4;marker-end:url(#amarh)}
+  .am .dim .ed:not(.hi){opacity:.25}
+  .am .dim .nd:not(.sel):not(.nb){opacity:.45}
+  .am-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+  .am-panel h3{margin:0 0 4px;color:var(--ink);font-size:1.2rem}
+  .am-panel .t{font-size:.85rem;color:var(--purple);font-weight:700;margin:0 0 10px}
+  .am-panel p{margin:0 0 10px;line-height:1.6;font-size:.96rem}
+  .am-panel ul{margin:0;padding:0 18px 0 0;font-size:.92rem;color:var(--mute);line-height:1.7}
+  .am-leg{display:flex;flex-wrap:wrap;gap:14px;margin:10px 4px 0;font-size:.85rem;color:var(--mute)}
+  .am-leg i{display:inline-block;width:22px;height:12px;border-radius:3px;border:1.5px solid #CBD0E6;vertical-align:middle;margin-inline-end:6px;background:#fff}
+  .am-leg i.ai{background:#ECE8FD;border-color:#B9A9F2}
+  .am-leg i.off{border-style:dashed}
+  .am-hint{display:none;margin:6px 4px 0;font-size:.82rem;color:var(--mute)}
+  @media (max-width:900px){.am{grid-template-columns:1fr}.am-hint{display:block}}
+  </style>
+  <div class="am">
+    <div class="am-map" id="amap">
+      <div class="am-sc"><svg viewBox="0 0 760 515" role="group" aria-label="מפת המערכת. בחירה ברכיב מציגה את הפרטים שלו ואת החיבורים שלו">
+        <defs>
+          <marker id="amar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#C9CDE2"/></marker>
+          <marker id="amarh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1F5FD6"/></marker>
+        </defs>
+        <text class="col" x="700" y="22" text-anchor="middle">מי פונה</text>
+        <text class="col" x="490" y="22" text-anchor="middle">אוטומציה</text>
+        <text class="col" x="285" y="22" text-anchor="middle">AI ונתונים</text>
+        <text class="col" x="80" y="22" text-anchor="middle">התוצאה</text>
+        <g id="amE"></g><g id="amN"></g>
+      </svg></div>
+      <p class="am-hint">במסך צר אפשר לגלול את המפה לצדדים.</p>
+      <div class="am-leg"><span><i></i>רכיב שנבנה</span><span><i class="ai"></i>בינה מלאכותית</span><span><i class="off"></i>נבנה, כבוי כרגע</span></div>
+    </div>
+    <aside class="am-panel" id="amP" aria-live="polite"></aside>
+  </div>
 </section>
 
 <!-- 4. מה בניתי -->
@@ -431,12 +481,13 @@ const SHOTS=[
 ['מערכת הניהול','מונים לפי סטטוס, טבלת הבקשות עם מספר בקשה ותאריך, וייצוא לאקסל. השמות, המיילים והטלפונים מטושטשים.','ממשק · Lovable','https://interface-compare-app.lovable.app/'],
 ['דף הנחיתה לבתי עסק','שלושה שלבים שמסבירים איך זה עובד, סרטון תדמית, ארבעה פרמטרים לסימון, טופס קצר, הודעת תודה עם התחייבות ל-2 ימי עסקים, והצהרת נגישות.','ממשק · דף HTML · GitHub Pages','https://shlomitbardugo-lab.github.io/Sitepass/'],
 ['גיליון הלידים מדף הנחיתה','הגיליון "רשימת ספקים" שאליו נכנסות הפניות מדף הנחיתה: שם, כתובת מייל, טלפון ליצירת קשר וכתובת אתר. הפרטים מטושטשים.','נתונים · Google Sheets'],
+['גיליון בדיקות האתר','הלשונית "בדיקות אתר" שאליה תרחיש בדיקת האתר כותב כל בדיקה: תאריך, מספר בקשה, כתובת, תוצאה, ממצאים לכל אחד מ-11 הפרמטרים, סיבות לאי-אישור, ופרמטרים שנשארו לרפרנט. רואים בה גם את הבדיקות שנכשלו ונרשמו על ידי מטפלי השגיאות. פרטי הקשר מטושטשים.','נתונים · Google Sheets'],
 ['כלים ועלויות','כלי לכל שלב בתהליך, עם נימוק ועלות, בעדיפות לכלים ללא עלות, והמלצה על מסלול Make לפיילוט.','תכנון','','costs'],
 ['מייל ההצעה','מייל הצעה לפיילוט מצומצם: הבעיה, מה הפתרון כולל, היעד, והשאלה אם לקדם פיילוט.','תוכן','','mail'],
 ['הזהות והסרטון','סמל Sitepass וסרטון התדמית. אפשר לנגן אותו כאן, והוא מוטמע גם בדף הנחיתה.','תוכן','https://shlomitbardugo-lab.github.io/Sitepass/']
 ];
-const IMG={'מייל ההצעה':'mail-page-01.jpg','מסמך האפיון':'spec-page-01.jpg','כלים ועלויות':'costs-page-01.jpg','דף הנחיתה לבתי עסק':'landing.png','גיליון הלידים מדף הנחיתה':'sheet.png','תרשים המצב הקיים':'napkin-current.png','תרשים המצב העתידי':'napkin-future.png','טופס המתל':'form.png','הזהות והסרטון':'video-poster.jpg','מערכת הניהול':'management.png'};
-const ALT={'מייל ההצעה':'העמוד של מייל ההצעה לייעול תהליך פתיחת ספק לסליקה באינטרנט','מסמך האפיון':'העמוד הראשון של מסמך האפיון המתוקן','כלים ועלויות':'העמוד הראשון של מסמך הכלים והעלויות המתוקן','דף הנחיתה לבתי עסק':'צילום מסך של דף הנחיתה: לוגו Sitepass, כותרת פתיחת ספק אינטרנט, משפט פתיחה לבית העסק, שלושת שלבי איך זה עובד, ותחילת אזור סרטון התדמית','גיליון הלידים מדף הנחיתה':'צילום מסך של הגיליון רשימת ספקים ב-Google Sheets: עמודות שם, כתובת מייל, טלפון ליצירת קשר וכתובת אתר, וארבע שורות פניות שהפרטים בהן מטושטשים','תרשים המצב הקיים':'תרשים זרימה של התהליך במצב הקיים: קבלת פנייה מבית עסק, בדיקה אם כל הפרטים קיימים, אם לא החזרה להשלמה במייל, אם כן בדיקת אתר ידנית, וסיום הטיפול','תרשים המצב העתידי':'תרשים התהליך במצב העתידי בשמונה שלבים: שליחת הבקשה, בדיקת פרטים, שמירת הפנייה, בדיקת כפילות, ריכוז הפניות, בדיקת האתר, תוצאת הבדיקה ואישור הרפרנט','טופס המתל':'צילום מסך של טופס המתל באפליקציה: לוגו Sitepass, כותרת פתיחת ספק אינטרנט, ושדות סוג הבקשה, שם המתל, דואר אלקטרוני של המתל, שם בית העסק, ישות משפטית וכתובת אתר, עם הערה לעסק ללא אתר','מערכת הניהול':'צילום מסך של מסך ניהול הבקשות: מונים של ממתינות, אושרו ונדחו, כפתורי ייצוא לאקסל וטופס בקשה, וטבלת בקשות עם מספר בקשה, ענף, תאריך וסטטוס. השמות, המיילים, שמות האתרים והטלפונים מטושטשים','הזהות והסרטון':'תמונת הפתיחה של סרטון התדמית: סמל Sitepass, חלון דפדפן עם סימן וי, על רקע לבן עם גלים כחולים'};
+const IMG={'מייל ההצעה':'mail-page-01.jpg','מסמך האפיון':'spec-page-01.jpg','כלים ועלויות':'costs-page-01.jpg','דף הנחיתה לבתי עסק':'landing.png','גיליון הלידים מדף הנחיתה':'sheet.png','גיליון בדיקות האתר':'sitecheck-sheet.png','תרשים המצב הקיים':'napkin-current.png','תרשים המצב העתידי':'napkin-future.png','טופס המתל':'form.png','הזהות והסרטון':'video-poster.jpg','מערכת הניהול':'management.png'};
+const ALT={'גיליון בדיקות האתר':'צילום מסך של לשונית בדיקות אתר בגיליון: שורה לכל בדיקה, עם תוצאה, ממצאים לפי פרמטר וסיבות לאי-אישור','מייל ההצעה':'העמוד של מייל ההצעה לייעול תהליך פתיחת ספק לסליקה באינטרנט','מסמך האפיון':'העמוד הראשון של מסמך האפיון המתוקן','כלים ועלויות':'העמוד הראשון של מסמך הכלים והעלויות המתוקן','דף הנחיתה לבתי עסק':'צילום מסך של דף הנחיתה: לוגו Sitepass, כותרת פתיחת ספק אינטרנט, משפט פתיחה לבית העסק, שלושת שלבי איך זה עובד, ותחילת אזור סרטון התדמית','גיליון הלידים מדף הנחיתה':'צילום מסך של הגיליון רשימת ספקים ב-Google Sheets: עמודות שם, כתובת מייל, טלפון ליצירת קשר וכתובת אתר, וארבע שורות פניות שהפרטים בהן מטושטשים','תרשים המצב הקיים':'תרשים זרימה של התהליך במצב הקיים: קבלת פנייה מבית עסק, בדיקה אם כל הפרטים קיימים, אם לא החזרה להשלמה במייל, אם כן בדיקת אתר ידנית, וסיום הטיפול','תרשים המצב העתידי':'תרשים התהליך במצב העתידי בשמונה שלבים: שליחת הבקשה, בדיקת פרטים, שמירת הפנייה, בדיקת כפילות, ריכוז הפניות, בדיקת האתר, תוצאת הבדיקה ואישור הרפרנט','טופס המתל':'צילום מסך של טופס המתל באפליקציה: לוגו Sitepass, כותרת פתיחת ספק אינטרנט, ושדות סוג הבקשה, שם המתל, דואר אלקטרוני של המתל, שם בית העסק, ישות משפטית וכתובת אתר, עם הערה לעסק ללא אתר','מערכת הניהול':'צילום מסך של מסך ניהול הבקשות: מונים של ממתינות, אושרו ונדחו, כפתורי ייצוא לאקסל וטופס בקשה, וטבלת בקשות עם מספר בקשה, ענף, תאריך וסטטוס. השמות, המיילים, שמות האתרים והטלפונים מטושטשים','הזהות והסרטון':'תמונת הפתיחה של סרטון התדמית: סמל Sitepass, חלון דפדפן עם סימן וי, על רקע לבן עם גלים כחולים'};
 const MAKE=[
 {t:'בדיקת אתר בית עסק',img:'make-sitecheck.png',trig:'מיד כשמגיעים נתונים',on:true,
  mods:['Webhook: קבלת כתובת אתר ומספר בקשה','מסנן "רק אם נשלחה כתובת אתר"','HTTP: טעינת דף הבית','Gemini: איתור עד 6 דפי משנה (צור קשר, אודות, תקנון, מדיניות)','Iterator: מעבר על הדפים','מסנן "רק כתובת תקינה" (מתחילה ב-http)','HTTP: טעינת כל דף','Text aggregator: איחוד תוכן הדפים','Gemini: בדיקה מול 11 הפרמטרים, פלט JSON','JSON: קריאת התוצאה','Google Sheets: רישום התוצאה בלשונית "בדיקות אתר"','<b>Router לשלושה מסלולים עם מסננים:</b> "אתר לא אושר", "ממתין לבדיקת הרפרנט", "הבדיקה לא הצליחה". כל מסלול מחזיר תשובה אחרת (Webhook response)','<b>מטפלי שגיאות:</b> דף הבית לא נטען - רישום ותשובה, ואז Skip. Gemini לא מוצא דפים - Resume עם דף הבית בלבד. דף משנה לא נטען - Skip. Gemini לא עונה בבדיקה - רישום ותשובה, ואז Skip'],
@@ -470,8 +521,8 @@ const DT=["פתיחת ספק אינטרנט: תהליך חדש, דיגיטלי �
 
 /* פרקים וניווט */
 const ICON={overview:'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z',problem:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 8v5 M12 16v.5',architecture:'M12 3l9 5-9 5-9-5z M3 13l9 5 9-5',built:'M8 8l-4 4 4 4 M16 8l4 4-4 4',make:'M4 12h4l3-6 4 12 3-6h2',docs:'M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7',ai:'M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z',responsibility:'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z'};
-const CH=[['overview','סקירה',''],['problem','הבעיה והפתרון',''],['architecture','ארכיטקטורה','8'],['built','מה בניתי',String(SHOTS.length)],['make','אוטומציות Make',String(MAKE.length)],['docs','מסמכים ומצגת','4'],['ai','עבודה עם AI',String(AI.length)],['responsibility','אחריות ולקחים','']];
-const SUBS={problem:'מה לא עבד, ומה בניתי במקום',architecture:'8 שכבות, 12 כלים',built:SHOTS.length+' תוצרים',make:'5 תרחישים וטיפול בשגיאות',docs:'אפיון, עלויות, מייל ומצגת',ai:'תוצרים, סוכן, סקיל והנחיות',responsibility:'נגישות, פרטיות, שקיפות ותקלות'};
+const CH=[['overview','סקירה',''],['problem','הבעיה והפתרון',''],['architecture','ארכיטקטורה',''],['built','מה בניתי',String(SHOTS.length)],['make','אוטומציות Make',String(MAKE.length)],['docs','מסמכים ומצגת','4'],['ai','עבודה עם AI',String(AI.length)],['responsibility','אחריות ולקחים','']];
+const SUBS={problem:'מה לא עבד, ומה בניתי במקום',architecture:'מפת המערכת',built:SHOTS.length+' תוצרים',make:'5 תרחישים וטיפול בשגיאות',docs:'אפיון, עלויות, מייל ומצגת',ai:'תוצרים, סוכן, סקיל והנחיות',responsibility:'נגישות, פרטיות, שקיפות ותקלות'};
 const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 $('nav').innerHTML=CH.map(([id,t,n])=>`<a href="#${id}" data-id="${id}" title="${t}">${svg(ICON[id])}<span>${t}</span>${n?`<span class="n">${n}</span>`:''}</a>`).join('');
 $('tchips').innerHTML=CH.map(([id,t])=>`<a href="#${id}" data-id="${id}" title="${t}">${t}</a>`).join('');
@@ -491,7 +542,42 @@ const tile=(n,c,fg,bg,ic,d,i,p)=>`<button class="tile" style="--fg:${fg};--tb:${
 document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)t.setAttribute('aria-expanded',t.getAttribute('aria-expanded')!=='true')});
 const LAYERS=[['ממשק','Lovable · HTML','טופס המתל ומערכת הניהול של הרפרנט נבנו ב-Lovable. דף הנחיתה לבתי עסק נבנה כדף HTML ומתארח ב-GitHub Pages.',0],['אוטומציה','Make','קליטת פניות דף הנחיתה דרך Webhook, יצירת הקובץ היומי ושליחתו, הבאת תוכן האתר לבדיקה, העברה לתפעול וחיווי למתל.',1],['בדיקת אתר','Gemini','תרחיש ב-Make מקבל כתובת אתר ב-Webhook, טוען את דף הבית ואת דפי המשנה, ו-Gemini בודק אותם מול 11 הפרמטרים. התוצאה נרשמת בגיליון וחוזרת לרפרנט כהמלצה. Gemini נבחר על פני Copilot, כי היה מדויק יותר בבדיקת האתר.',0],['נתונים','Google Sheets','גיליון לפניות המתל וגיליון ייעודי לפניות דף הנחיתה, במקביל למערכת הניהול.',1],['שיחה','Telegram · Botpress','בוט טלגרם שעונה בעזרת Gemini ומפנה לדף הנחיתה, וצ׳אט Botpress בדף הנחיתה.',0],['אירוח','GitHub Pages','דף הנחיתה והפורטפוליו מתארחים ב-GitHub Pages.',1],['תוכן','Gamma · Napkin · Canva','מצגת הפרויקט ב-Gamma, תרשימי התהליך ב-Napkin, סמל Sitepass וסרטון התדמית.',0],['עבודה עם AI','Claude','פרויקט ב-Claude Projects שימש שותף מקצועי, וסקיל לבניית בוט טלגרם ב-Make.',1]];
 const LIC=['M4 5h16v11H4z M8 20h8','M4 12h4l3-6 4 12 3-6h2','M5 12l4 4 10-10','M4 6h16M4 12h16M4 18h16','M4 5h16v10H9l-5 4z','M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18','M5 19l4-1 10-10-3-3L6 15z','M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z'];
-$('layers').innerHTML=LAYERS.map(([n,c,d,p],i)=>tile(n,c,p?'#5F3DC4':'#364FC7',p?'#F3F0FF':'#EEF2FF',LIC[i],d,i,'ly')).join('');
+(function(){
+const N=[
+ {id:'mtl',x:640,y:50,l:'טופס מתל',s:'Lovable',d:'המתל בוחר סוג בקשה וממלא תשעה שדות חובה. הטופס בודק תקינות וכפילות ומציג מספר בקשה.',t:'Lovable'},
+ {id:'lp',x:640,y:140,l:'דף נחיתה',s:'HTML · GitHub Pages',d:'בית עסק מסמן ארבעה פרמטרים ומשאיר שם, מייל, טלפון וכתובת אתר. בדף פועל גם צ׳אט Botpress.',t:'HTML · GitHub Pages · Botpress'},
+ {id:'ref',x:640,y:250,l:'רפרנט',s:'מפעיל בדיקת אתר',d:'הרפרנט שולח כתובת אתר ומספר בקשה לבדיקה, ומקבל המלצה. ההחלטה שלו.',t:'Webhook'},
+ {id:'tg',x:640,y:370,l:'שאלה בטלגרם',s:'Telegram',d:'בית עסק שואל את הבוט על התהליך. הבוט אינו פותח פנייה.',t:'Telegram'},
+ {id:'mk1',x:430,y:140,l:'קליטת פניות',s:'Make',d:'Webhook קולט את הפנייה, מסנן כתובת לא סבירה, בודק כפילות בגיליון ושולח מייל לבית העסק. התרחיש כבוי כרגע, בגלל מגבלת שני תרחישים פעילים.',t:'Make · Gmail',off:1},
+ {id:'mk2',x:430,y:250,l:'בדיקת אתר',s:'Make',d:'טוען את דף הבית ועד שישה דפי משנה, מעביר ל-Gemini, רושם בגיליון ומחזיר לרפרנט אחת משלוש המלצות. ארבעה מטפלי שגיאות.',t:'Make · HTTP'},
+ {id:'mk3',x:430,y:370,l:'בוט טלגרם',s:'Make',d:'רק הודעת טקסט ממשיכה. ההודעה נרשמת, מסמך הידע נקרא, ו-Gemini מנסח תשובה. לכל מודול שעלול להיכשל יש מטפל שגיאות.',t:'Make'},
+ {id:'gm',x:225,y:250,l:'Gemini',s:'בודק 11 פרמטרים',d:'מסווג כל פרמטר כקיים, חסר, חלקי או לא נבדק. אישור התקנון ודף התשלום נשארים לרפרנט.',t:'Gemini 3.8 Flash',ai:1},
+ {id:'gm2',x:225,y:370,l:'Gemini',s:'עונה מתוך הידע',d:'עונה רק מתוך מסמך הידע, בלי סטטוסים, הבטחות או איסוף פרטים.',t:'Gemini',ai:1},
+ {id:'sh',x:225,y:140,l:'Google Sheets',s:'פניות, בדיקות, הודעות',d:'גיליון פניות דף הנחיתה, לשונית "בדיקות אתר" וגיליון הודעות הבוט.',t:'Google Sheets'},
+ {id:'doc',x:225,y:455,l:'מסמך הידע',s:'Google Docs',d:'"מאגר ידע - בוט Sitepass": המידע היחיד שהבוט רשאי לענות ממנו.',t:'Google Docs'},
+ {id:'mgmt',x:20,y:50,l:'מערכת ניהול',s:'Lovable',d:'הרפרנט רואה את הבקשות, מונים לפי סטטוס ומעדכן סטטוס.',t:'Lovable'},
+ {id:'res',x:20,y:250,l:'המלצה לרפרנט',s:'תשובת Webhook',d:'אתר לא אושר, ממתין לבדיקת הרפרנט, או הבדיקה לא הצליחה טכנית.',t:'Webhook response'},
+ {id:'ans',x:20,y:370,l:'תשובה בטלגרם',s:'עד 5 שורות',d:'תשובה קצרה עם הפניה לדף הנחיתה. כשל של Gemini שולח הודעה קבועה.',t:'Telegram'}
+];
+const E=[['mtl','mgmt'],['lp','mk1',1],['mk1','sh',1],['ref','mk2'],['mk2','gm'],['gm','sh'],['gm','res'],['tg','mk3'],['mk3','sh'],['mk3','doc'],['doc','gm2'],['mk3','gm2'],['gm2','ans']];
+const W=120,H=48,P={};N.forEach(n=>P[n.id]=n);
+const cx=n=>n.x+W/2,cy=n=>n.y+H/2;
+function path(a,b){const A=P[a],B=P[b];let x1,y1,x2,y2;
+ if(Math.abs(A.x-B.x)<5){x1=cx(A);x2=cx(B);y1=A.y+(B.y>A.y?H:0);y2=B.y+(B.y>A.y?-2:H+2);return `M${x1} ${y1} L${x2} ${y2}`}
+ x1=A.x;y1=cy(A);x2=B.x+W+2;y2=cy(B);const m=(x1+x2)/2;return `M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}`}
+$('amE').innerHTML=E.map(([a,b,o])=>`<path class="ed${o?' off':''}" data-a="${a}" data-b="${b}" d="${path(a,b)}"/>`).join('');
+$('amN').innerHTML=N.map(n=>`<g class="nd${n.ai?' ai':''}${n.off?' off':''}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.l)}, ${esc(n.s)}"><rect x="${n.x}" y="${n.y}" width="${W}" height="${H}" rx="10"/><text x="${cx(n)}" y="${n.y+21}" text-anchor="middle">${esc(n.l)}</text><text class="s" x="${cx(n)}" y="${n.y+38}" text-anchor="middle">${esc(n.s)}</text></g>`).join('');
+const map=$('amap'),panel=$('amP');
+function sel(id){const n=P[id];const nb=new Set();
+ map.querySelectorAll('.ed').forEach(e=>{const on=e.dataset.a===id||e.dataset.b===id;e.classList.toggle('hi',on);if(on){nb.add(e.dataset.a);nb.add(e.dataset.b)}});
+ map.querySelectorAll('.nd').forEach(g=>{g.classList.toggle('sel',g.dataset.id===id);g.classList.toggle('nb',nb.has(g.dataset.id));g.setAttribute('aria-pressed',g.dataset.id===id)});
+ map.classList.add('dim');
+ const ins=E.filter(e=>e[1]===id).map(e=>P[e[0]].l),outs=E.filter(e=>e[0]===id).map(e=>P[e[1]].l);
+ panel.innerHTML=`<h3>${esc(n.l)}</h3><p class="t">${esc(n.t)}</p><p>${esc(n.d)}</p><ul>${ins.length?`<li>מקבל מ: ${ins.map(esc).join(', ')}</li>`:''}${outs.length?`<li>שולח אל: ${outs.map(esc).join(', ')}</li>`:''}</ul>`}
+map.addEventListener('click',e=>{const g=e.target.closest('.nd');if(g)sel(g.dataset.id)});
+map.addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel(g.dataset.id)}});
+sel('mk2');
+})();
 $('ai').innerHTML=AI.map(([n,c,d],i)=>{const [fg,bg]=AIC[c]||['#1F5FD6','#E3ECFC'];return tile(n,c,fg,bg,AIIC[c]||'',d,i,'aid')}).join('');
 $('rsp').innerHTML=RSP.map(([n,c,fg,bg,ic,d],i)=>tile(n,c,fg,bg,ic,d,i,'rsd')).join('');
 
