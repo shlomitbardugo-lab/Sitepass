@@ -90,6 +90,17 @@ main{grid-area:main;padding:28px clamp(16px,3vw,40px) 40px}
 .chips button{min-height:38px;padding:0 16px;border-radius:19px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:500;font-size:.9rem;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:#fff}
 .sub{font-size:1.15rem;margin:26px 0 10px}
+.aiback{display:inline-block;margin:0 0 6px;font-size:.85rem;color:var(--purple);text-decoration:none}
+.aiback:hover{text-decoration:underline}
+@media(min-width:900px){.aiback{display:none}}
+.snav{display:flex;flex-direction:column;gap:1px;margin:2px 0 4px;padding-inline-start:22px;position:relative}
+.snav::before{content:"";position:absolute;inset-block:4px;inset-inline-start:18px;width:1px;background:#DDD9EC}
+.snav[hidden],.app.mini .snav{display:none}
+.nav .snav a{min-height:32px;font-size:.86rem;color:#555A70;padding:0 12px}
+.nav .snav a .n{font-size:.7rem}
+.nav .snav a[aria-current=true]{background:#F1EEFC;color:#33228A;font-weight:600}
+.nav a .chev{width:12px;height:12px;margin-inline-start:6px;stroke:#9396AB;transition:transform .15s}
+.nav a[aria-expanded=true] .chev{transform:rotate(180deg)}
 @media(max-width:900px){
  .app{display:block}.side{display:none}
  .top{display:flex;flex-direction:column;gap:10px;position:sticky;top:0;z-index:10;background:linear-gradient(90deg,#FFFFFF,#EEF1FF 55%,#EDE7FF);border-bottom:1px solid #E1E3F7;color:var(--ink);padding:12px 14px 12px}
@@ -397,17 +408,34 @@ main{grid-area:main;padding:28px clamp(16px,3vw,40px) 40px}
 </style>
 <section class="view" id="v-ai" aria-labelledby="h-ai" hidden>
   <div class="vh"><div><p class="k" data-k></p><h1 id="h-ai">עבודה עם AI</h1></div><div class="pn" data-pn></div></div>
-  <p class="lead" style="margin:0 0 14px">התוצרים שהפקתי עם השותף ב-Claude Projects. לחיצה על ריבוע הופכת אותו.</p>
+  <div class="aisub" data-sub="">
+  <p class="lead" style="margin:0 0 14px">ארבעה נושאים. בחרו נושא כדי להציג אותו.</p>
+  <div class="jump" id="aijump"></div>
+  </div>
+  <div class="aisub" data-sub="outputs" hidden>
+  <a class="aiback" href="#ai">→ כל הנושאים</a>
+  <h2 class="sub" style="margin-top:4px">תוצרים</h2>
+  <p class="note" style="margin:-4px 0 12px">התוצרים שהפקתי עם השותף ב-Claude Projects. לחיצה על ריבוע הופכת אותו.</p>
   <div class="tiles" id="ai"></div>
-  <h2 class="sub">רכיבי ה-AI בתהליך</h2>
+  </div>
+  <div class="aisub" data-sub="components" hidden>
+  <a class="aiback" href="#ai">→ כל הנושאים</a>
+  <h2 class="sub" style="margin-top:4px">רכיבי ה-AI בתהליך</h2>
   <p class="note" style="margin:-4px 0 12px">שני רכיבים שבהם מודל שפה פועל בתוך התהליך עצמו. לכל אחד: תפקיד, הנחיה, מקורות ידע, גבולות, מה קורה כשאין תשובה, ודרגה.</p>
   <div class="cmp" id="cmp"></div>
-  <h2 class="sub">הסוכן והסקיל</h2>
+  </div>
+  <div class="aisub" data-sub="agent" hidden>
+  <a class="aiback" href="#ai">→ כל הנושאים</a>
+  <h2 class="sub" style="margin-top:4px">הסוכן והסקיל</h2>
   <div class="ag" id="agt"></div>
-  <h2 class="sub">ספריית ההנחיות</h2>
+  </div>
+  <div class="aisub" data-sub="prompts" hidden>
+  <a class="aiback" href="#ai">→ כל הנושאים</a>
+  <h2 class="sub" style="margin-top:4px">ספריית ההנחיות</h2>
   <div class="lib">
     <div class="libn"><button data-zoom="notion.png" data-t="ספריית ההנחיות ב-Notion" aria-label="הגדלת צילום המסך של ספריית ההנחיות"><img src="notion.png" alt="צילום מסך של ספריית הפרומטים ב-Notion בתצוגת טבלה"></button><div class="b"><b style="color:var(--ink)">15 הנחיות ב-Notion</b><a class="go" href="https://app.notion.com/p/3e4d7627ae5f8064999dc00fe790466f?v=3e4d7627ae5f8079a08b000cc5df071d&amp;source=copy_link" target="_blank" rel="noopener">לספרייה ב-Notion ↗</a></div></div>
     <div><div class="chips" id="pchips" role="group" aria-label="סינון לפי קטגוריה"></div><div class="pls" id="pls"></div></div>
+  </div>
   </div>
 </section>
 
@@ -522,19 +550,25 @@ const DT=["פתיחת ספק אינטרנט: תהליך חדש, דיגיטלי �
 /* פרקים וניווט */
 const ICON={overview:'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z',problem:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 8v5 M12 16v.5',architecture:'M12 3l9 5-9 5-9-5z M3 13l9 5 9-5',built:'M8 8l-4 4 4 4 M16 8l4 4-4 4',make:'M4 12h4l3-6 4 12 3-6h2',docs:'M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7',ai:'M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z',responsibility:'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z'};
 const CH=[['overview','סקירה',''],['problem','הבעיה והפתרון',''],['architecture','ארכיטקטורה',''],['built','מה בניתי',String(SHOTS.length)],['make','אוטומציות Make',String(MAKE.length)],['docs','מסמכים ומצגת','4'],['ai','עבודה עם AI',String(AI.length)],['responsibility','אחריות ולקחים','']];
+const AISUB=[['outputs','תוצרים',()=>AI.length,'מסמכים, טבלאות ודפים שהפקתי עם השותף'],['components','רכיבי ה-AI בתהליך',()=>CMP.length,'הבוט ובדיקת האתר: תפקיד, הנחיה, גבולות ודרגה'],['agent','הסוכן והסקיל',()=>AG.length,'ההנחיות המלאות של הסוכנים והסקיל'],['prompts','ספריית ההנחיות',()=>PL.length,'הנחיות לשימוש חוזר, עם סינון לפי קטגוריה']];
 const SUBS={problem:'מה לא עבד, ומה בניתי במקום',architecture:'מפת המערכת',built:SHOTS.length+' תוצרים',make:'5 תרחישים וטיפול בשגיאות',docs:'אפיון, עלויות, מייל ומצגת',ai:'תוצרים, סוכן, סקיל והנחיות',responsibility:'נגישות, פרטיות, שקיפות ותקלות'};
 const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-$('nav').innerHTML=CH.map(([id,t,n])=>`<a href="#${id}" data-id="${id}" title="${t}">${svg(ICON[id])}<span>${t}</span>${n?`<span class="n">${n}</span>`:''}</a>`).join('');
+$('nav').innerHTML=CH.map(([id,t,n])=>id==='ai'?`<a href="#ai" data-id="ai" title="${t}" aria-controls="snav-ai" aria-expanded="false">${svg(ICON[id])}<span>${t}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="snav" id="snav-ai" hidden>${AISUB.map(([sid,st,cn])=>`<a href="#ai/${sid}" data-sub="${sid}"><span>${st}</span><span class="n" data-cnt="${sid}"></span></a>`).join('')}</div>`:`<a href="#${id}" data-id="${id}" title="${t}">${svg(ICON[id])}<span>${t}</span>${n?`<span class="n">${n}</span>`:''}</a>`).join('');
+$('aijump').innerHTML=AISUB.map(([sid,st,cn,ds])=>`<a href="#ai/${sid}"><span><b>${st}</b><small>${ds}</small></span><small data-cnt="${sid}"></small></a>`).join('');
+setTimeout(()=>document.querySelectorAll('[data-cnt]').forEach(e=>{const r=AISUB.find(x=>x[0]===e.dataset.cnt);e.textContent=r[2]()}),0);
 $('tchips').innerHTML=CH.map(([id,t])=>`<a href="#${id}" data-id="${id}" title="${t}">${t}</a>`).join('');
 $('jump').innerHTML=CH.slice(1).map(([id,t])=>`<a href="#${id}">${svg(ICON[id])}<span><b>${t}</b><small>${SUBS[id]}</small></span></a>`).join('');
 const pnHTML=i=>{const p=CH[i-1],n=CH[i+1];return (p?`<a href="#${p[0]}">→ ${p[1]}</a>`:'')+(n?`<a class="nx" href="#${n[0]}">${n[1]} ←</a>`:'')};
 CH.forEach(([id],i)=>{const v=$('v-'+id);const k=v.querySelector('[data-k]');if(k)k.textContent=`פרק ${i+1} מתוך ${CH.length}`;v.querySelector('[data-pn]').innerHTML=pnHTML(i)});
-const show=()=>{let id=(location.hash||'#overview').slice(1);if(!CH.some(c=>c[0]===id))id='overview';
+const show=()=>{let [id,sub='']=(location.hash||'#overview').slice(1).split('/');if(!CH.some(c=>c[0]===id))id='overview';if(id!=='ai'||!AISUB.some(a=>a[0]===sub))sub='';
+ document.querySelectorAll('#v-ai .aisub').forEach(d=>d.hidden=d.dataset.sub!==sub);
+ const sn=$('snav-ai');sn.hidden=id!=='ai';document.querySelector('#nav [data-id="ai"]').setAttribute('aria-expanded',id==='ai');
+ sn.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',id==='ai'&&a.dataset.sub===sub?'true':'false'));
  CH.forEach(([c])=>{$('v-'+c).hidden=c!==id});
  document.querySelectorAll('[data-id]').forEach(a=>a.setAttribute('aria-current',a.dataset.id===id?'page':'false'));
  const i=CH.findIndex(c=>c[0]===id);$('mpn').innerHTML=pnHTML(i).replace(/<a /g,'<a class="go" style="min-height:44px" ');
  const t=document.querySelector(`#tchips [data-id="${id}"]`);if(t){const n=$('tchips');n.scrollTo({left:t.offsetLeft-n.clientWidth/2+t.clientWidth/2})}
- document.title=(i?CH[i][1]+' · ':'')+'פורטפוליו Sitepass';window.scrollTo(0,0)};
+ document.title=(sub?AISUB.find(a=>a[0]===sub)[1]+' · ':'')+(i?CH[i][1]+' · ':'')+'פורטפוליו Sitepass';window.scrollTo(0,0)};
 window.addEventListener('hashchange',show);show();
 
 /* ריבועים מתהפכים */
