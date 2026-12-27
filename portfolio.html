@@ -653,6 +653,50 @@ main{grid-area:main;padding:28px clamp(16px,3vw,40px) 40px}
 .ls .lesson{margin-top:auto;padding:10px 12px;border-radius:12px;background:var(--soft);color:var(--ink)}
 .ls .lesson b{color:var(--deep)}
 </style>
+<style>
+.sch{position:relative;overflow:hidden;border-radius:22px;padding:24px 28px;margin-bottom:16px;background:#fff url(hero-bg.jpg) center bottom/100% auto no-repeat;border:1px solid #D6E2F5}
+.sch::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.9) 55%,rgba(255,255,255,.4) 100%);pointer-events:none}
+.sch>*{position:relative}
+.sch p{margin:0;max-width:70ch;font-size:1.05rem;line-height:1.7;color:var(--ink)}
+.sch .acc{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.9);border:1px solid #D6E2F5;max-width:80ch}
+.sch .acc svg{flex:none;width:22px;height:22px;fill:none;stroke:#1F5FD6;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.sch .acc p{font-size:.93rem;color:#3E4A63}.sch .acc b{color:var(--ink)}
+.stb{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.stb button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 .92rem Heebo,sans-serif;cursor:pointer}
+.stb button i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--deep);font-size:.8rem;font-weight:800}
+.stb button:hover{border-color:var(--blue)}
+.stb button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stb button[aria-selected=true] i{background:#fff;color:var(--ink)}
+.sp h3.st{font-size:1.15rem;margin:0 0 2px;max-width:none}.sp .ss{margin:0 0 14px;font-size:.85rem;color:var(--mute)}
+.sp h4.sh{font-size:.95rem;margin:18px 0 10px;color:var(--deep)}
+.stw{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:auto}
+.stw table{width:100%;border-collapse:collapse;min-width:760px}
+.stw th,.stw td{padding:12px 16px;text-align:start;vertical-align:top;font-size:.9rem;line-height:1.55}
+.stw thead th{font-size:.8rem;font-weight:700;color:var(--mute);background:#FAFBFE;border-bottom:1px solid var(--line)}
+.stw tbody tr+tr td{border-top:1px solid var(--line)}
+.stw td:first-child{font-weight:700;color:var(--ink);width:17%}
+.stw td.acc{color:#2B8A3E;font-weight:600;min-width:90px}
+.snote{display:flex;gap:12px;align-items:flex-start;margin-top:10px;padding:12px 16px;border-radius:14px;background:#FFF6E9;border:1px solid #F5DDB8}
+.snote svg{flex:none;width:20px;height:20px;fill:none;stroke:#B45309;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.snote p{margin:0;font-size:.92rem;line-height:1.6;color:#5C3B0A}
+.sdg{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sdc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 0 3px 0 var(--c)}
+.sdc .hd{display:flex;align-items:center;gap:10px}
+.sdc .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--b)}
+.sdc .ic svg{width:19px;height:19px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sdc b{font-size:.92rem;color:var(--ink)}
+.sdc p{margin:0;font-size:.88rem;line-height:1.6;color:var(--text)}
+.sdc.ai{background:linear-gradient(135deg,#F3F0FF,#EEF3FF);border-color:#DCD3FA}
+@media(max-width:900px){.sdg{grid-template-columns:1fr}.sch{padding:20px}}
+@media(max-width:700px){.stw table{min-width:0}.stw thead{display:none}.stw tr{display:block;padding:12px 16px}.stw tbody tr+tr td{border-top:0}.stw tbody tr+tr{border-top:1px solid var(--line)}.stw td{display:block;padding:3px 0;width:auto!important}.stw td:first-child{font-size:1rem;margin-bottom:4px}.stw td[data-l]::before{content:attr(data-l);display:block;font-size:.74rem;font-weight:700;color:var(--mute)}}
+</style>
+<section class="view" id="v-security" aria-labelledby="h-security" hidden>
+  <div class="vh"><div><p class="k" data-k></p><h1 id="h-security">אבטחת מידע ופרטיות</h1></div><div class="pn" data-pn></div></div>
+  <div class="sch"><p>לכל אחד משלושת תרחישי Make של Sitepass מוצגים טבלת מידע ממולאת ומסמך כתוב בן שישה סעיפים.</p>
+   <div class="acc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V8a6 6 0 0 1 12 0v3 M5 11h14v10H5z M12 15v2"/></svg><p><b>הערה לגבי הגישה:</b> במסגרת הפרויקט הגישה למידע היא שלי בלבד. בשימוש עתידי תינתן גישה למידע המתקבל בטבלת הניהול ובגיליון פניות דף הנחיתה גם לרפרנטים ולמנהל הישיר.</p></div></div>
+  <div class="stb" id="stb" role="tablist" aria-label="תרחישים"></div>
+  <div class="sp" id="sp" role="tabpanel"></div>
+</section>
 <section class="view" id="v-responsibility" aria-labelledby="h-responsibility" hidden>
   <div class="vh"><div><p class="k" data-k></p><h1 id="h-responsibility">אחריות ולקחים</h1></div><div class="pn" data-pn></div></div>
   <h2 class="sub" style="margin-top:0">אחריות</h2>
@@ -752,10 +796,10 @@ const DK=["deck-slide-01.jpg", "deck-slide-02.jpg", "deck-slide-03.jpg", "deck-s
 const DT=["פתיחת ספק אינטרנט: תהליך חדש, דיגיטלי ומדיד", "הכאבים והמטרה", "המצב הקיים בתרשים", "שני ערוצי כניסה ותהליך אחד משותף", "בדיקה, טיפול וסיום", "דף נחיתה: בית עסק פונה בלי מתל", "לפני ואחרי: מדדי הפיילוט והצעדים הבאים", "סיכום"];
 
 /* פרקים וניווט */
-const ICON={overview:'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z',problem:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 8v5 M12 16v.5',architecture:'M12 3l9 5-9 5-9-5z M3 13l9 5 9-5',built:'M8 8l-4 4 4 4 M16 8l4 4-4 4',make:'M4 12h4l3-6 4 12 3-6h2',docs:'M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7',ai:'M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z',responsibility:'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z'};
-const CH=[['overview','סקירה',''],['problem','הבעיה והפתרון',''],['architecture','ארכיטקטורה',''],['built','מה בניתי',String(SHOTS.length)],['make','אוטומציות Make',String(MAKE.length)],['docs','מסמכים ומצגת','4'],['ai','עבודה עם AI',String(AI.length)],['responsibility','אחריות ולקחים','']];
+const ICON={overview:'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z',problem:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 8v5 M12 16v.5',architecture:'M12 3l9 5-9 5-9-5z M3 13l9 5 9-5',built:'M8 8l-4 4 4 4 M16 8l4 4-4 4',make:'M4 12h4l3-6 4 12 3-6h2',docs:'M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7',ai:'M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z',responsibility:'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z',security:'M6 11V8a6 6 0 0 1 12 0v3 M5 11h14v10H5z M12 15v2'};
+const CH=[['overview','סקירה',''],['problem','הבעיה והפתרון',''],['architecture','ארכיטקטורה',''],['built','מה בניתי',String(SHOTS.length)],['make','אוטומציות Make',String(MAKE.length)],['docs','מסמכים ומצגת','4'],['ai','עבודה עם AI',String(AI.length)],['security','אבטחת מידע ופרטיות','3'],['responsibility','אחריות ולקחים','']];
 const AISUB=[['outputs','תוצרים',()=>AI.length,'מסמכים, טבלאות ודפים שהפקתי עם השותף'],['components','רכיבי ה-AI בתהליך',()=>CMP.length,'הבוט ובדיקת האתר: תפקיד, הנחיה, גבולות ודרגה'],['agent','הסוכן והסקיל',()=>AG.length,'ההנחיות המלאות של הסוכנים והסקיל'],['prompts','ספריית ההנחיות',()=>PL.length,'הנחיות לשימוש חוזר, עם סינון לפי קטגוריה']];
-const SUBS={problem:'מה לא עבד, ומה בניתי במקום',architecture:'מפת המערכת',built:SHOTS.length+' תוצרים',make:'5 תרחישים וטיפול בשגיאות',docs:'אפיון, עלויות, מייל ומצגת',ai:'תוצרים, סוכן, סקיל והנחיות',responsibility:'נגישות, פרטיות, שקיפות ותקלות'};
+const SUBS={problem:'מה לא עבד, ומה בניתי במקום',architecture:'מפת המערכת',built:SHOTS.length+' תוצרים',make:'5 תרחישים וטיפול בשגיאות',docs:'אפיון, עלויות, מייל ומצגת',ai:'תוצרים, סוכן, סקיל והנחיות',responsibility:'נגישות, פרטיות, שקיפות ותקלות',security:'מידע, גישה ומחיקה בשלושת התרחישים'};
 const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 $('nav').innerHTML=CH.map(([id,t,n])=>id==='ai'?`<a href="#ai" data-id="ai" title="${t}" aria-controls="snav-ai" aria-expanded="false">${svg(ICON[id])}<span>${t}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="snav" id="snav-ai" hidden>${AISUB.map(([sid,st,cn])=>`<a href="#ai/${sid}" data-sub="${sid}"><span>${st}</span><span class="n" data-cnt="${sid}"></span></a>`).join('')}</div>`:`<a href="#${id}" data-id="${id}" title="${t}">${svg(ICON[id])}<span>${t}</span>${n?`<span class="n">${n}</span>`:''}</a>`).join('');
 const AIJI={"outputs": "M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7", "components": "M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z M18 15l.8 1.9 1.9.8-1.9.8L18 20.4l-.8-1.9-1.9-.8 1.9-.8z", "agent": "M12 3l9 5-9 5-9-5z M3 13l9 5 9-5 M3 17l9 5 9-5", "prompts": "M5 4h14v16H5z M9 8h6 M9 12h6 M9 16h4"};
@@ -940,6 +984,25 @@ set(m);b.addEventListener('click',()=>set(!m));})();
 </script>
 <script>
 document.querySelectorAll('a.brand').forEach(a=>a.addEventListener('click',e=>{const h=location.hash||'#overview';if(h==='#overview'){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}}));
+</script>
+
+<script>
+(()=>{const SEC=[{"t": "קליטת פנייה מדף הנחיתה", "s": "Integration Webhooks", "rows": [["שם", "הטופס בדף הנחיתה", "גיליון \"רשימת ספקים\", היסטוריית ההרצות ב-Make, והמייל שנשלח ב-Gmail", "אני בלבד", "ידנית בגיליון וב-Gmail. ב-Make נמחק בתום תקופת השמירה של המסלול"], ["כתובת מייל", "הטופס בדף הנחיתה", "גיליון \"רשימת ספקים\", היסטוריית ההרצות ב-Make, והמייל שנשלח ב-Gmail", "אני בלבד", "ידנית בגיליון וב-Gmail. ב-Make נמחק בתום תקופת השמירה של המסלול"], ["טלפון ליצירת קשר", "הטופס בדף הנחיתה", "גיליון \"רשימת ספקים\", והיסטוריית ההרצות ב-Make", "אני בלבד", "ידנית בגיליון. ב-Make נמחק בתום תקופת השמירה של המסלול"], ["כתובת אתר וארבעת הסימונים", "הטופס בדף הנחיתה", "גיליון \"רשימת ספקים\", והיסטוריית ההרצות ב-Make. כתובת האתר נרשמת גם בלשונית \"בדיקות אתר\"", "אני בלבד", "ידנית בשתי הלשוניות. ב-Make נמחק בתום תקופת השמירה של המסלול"], ["מזהה הפנייה (LP ומספר השורה)", "נוצר ב-Make לפי מספר השורה בגיליון", "לשונית \"בדיקות אתר\", והיסטוריית ההרצות ב-Make", "אני בלבד", "ידנית בלשונית, יחד עם שורת הפנייה"]], "note": "המזהה לא נמסר על ידי איש. הוא נולד במערכת, ועדיין מוביל לשורה של אדם מסוים.", "doc": ["שם, כתובת מייל, טלפון ליצירת קשר, כתובת אתר וארבעת הסימונים: תקנון, מדיניות משלוחים, אישור קריאת התקנון ותקן PCI", "כדי לבדוק את האתר ולחזור לבית העסק שהשאיר פרטים בדף הנחיתה, תוך 2 ימי עסקים", "גיליון \"רשימת ספקים\" ולשונית \"בדיקות אתר\" ב-Google Sheets, היסטוריית ההרצות ב-Make, והודעות שנשלחו ב-Gmail", "בעלת החשבון בלבד. אין משתמשים נוספים", "בכתובת הדואר שמופיעה בדף הנחיתה: shlomit.bardugo@gmail.com", "הכלי Claude, דרך תרחיש בדיקת האתר. נשלחים אליו כתובת האתר, מזהה הפנייה ותוכן האתר. השם, המייל והטלפון שבטופס אינם נשלחים אליו"]}, {"t": "בדיקת אתר בית עסק", "s": "Sitepass - בדיקת אתר בית עסק", "rows": [["כתובת האתר", "מערכת הניהול (פניית מתל), או תרחיש קליטת הפנייה (דף הנחיתה)", "לשונית \"בדיקות אתר\", והיסטוריית ההרצות ב-Make", "אני בלבד", "ידנית בלשונית. ב-Make נמחק בתום תקופת השמירה של המסלול"], ["תוכן דפי האתר", "דף הבית ועד שישה דפי משנה באתר בית העסק", "היסטוריית ההרצות ב-Make. התוכן המלא אינו נרשם בגיליון", "אני בלבד", "נמחק ב-Make בתום תקופת השמירה של המסלול"], ["טלפון וכתובת של בית העסק", "דף \"צור קשר\" באתר, כציטוט בממצאי הבדיקה", "לשונית \"בדיקות אתר\", והיסטוריית ההרצות ב-Make", "אני בלבד", "ידנית בלשונית. ב-Make נמחק בתום תקופת השמירה של המסלול"], ["תוצאת הבדיקה והסיבות", "נוצרות על ידי Claude", "לשונית \"בדיקות אתר\", היסטוריית ההרצות ב-Make, ומערכת הניהול ב-Lovable (פניית מתל) או גיליון \"רשימת ספקים\" (דף הנחיתה)", "אני בלבד", "ידנית בכל מקום שבו נרשמה. ב-Make נמחק בתום תקופת השמירה של המסלול"], ["מספר הבקשה", "נוצר במערכת הניהול, או ב-Make לפי מספר השורה", "לשונית \"בדיקות אתר\", היסטוריית ההרצות ב-Make, ומערכת הניהול (פניית מתל)", "אני בלבד", "ידנית, יחד עם הבקשה"]], "note": "האתר גלוי לכול, אבל מספר הבקשה מחבר את תוצאת הבדיקה לאיש הקשר שבפנייה.", "doc": ["כתובת האתר, מספר הבקשה, תוכן דפי האתר, ובממצאים גם הטלפון והכתובת שבית העסק פרסם באתר", "כדי לבדוק את האתר מול 11 הפרמטרים ולהחזיר לרפרנט המלצה. ההחלטה נשארת אצל הרפרנט", "לשונית \"בדיקות אתר\" וגיליון \"רשימת ספקים\" ב-Google Sheets, היסטוריית ההרצות ב-Make, ומערכת הניהול ב-Lovable", "בעלת החשבון בלבד. אין משתמשים נוספים", "בכתובת הדואר שמופיעה בדף הנחיתה: shlomit.bardugo@gmail.com", "הכלי Claude, במודול Anthropic Claude בתוך Make. נשלחים אליו כתובת האתר, מספר הבקשה ותוכן הדפים שנטענו"]}, {"t": "בוט הטלגרם", "s": "בוט טלגרם sitepass - מענה לבית עסק", "rows": [["שם פרטי", "פרופיל הטלגרם של הפונה", "לשונית \"בוט טלגרם\" ב-Google Sheets, והיסטוריית ההרצות ב-Make", "אני בלבד", "ידנית בלשונית. ב-Make נמחק בתום תקופת השמירה של המסלול"], ["תוכן ההודעה", "השיחה עם הבוט", "לשונית \"בוט טלגרם\", היסטוריית ההרצות ב-Make, והשיחה בטלגרם", "אני בלבד. את השיחה בטלגרם רואה גם הפונה", "ידנית בלשונית, ומחיקת השיחה בטלגרם. ב-Make נמחק בתום תקופת השמירה של המסלול"], ["מועד ההודעה", "נרשם בטלגרם עם שליחת ההודעה", "לשונית \"בוט טלגרם\", והיסטוריית ההרצות ב-Make", "אני בלבד", "ידנית בלשונית. ב-Make נמחק בתום תקופת השמירה של המסלול"], ["תשובת הבוט", "נוצרת על ידי Claude מתוך מסמך הידע", "היסטוריית ההרצות ב-Make, והשיחה בטלגרם. אינה נרשמת בגיליון", "אני בלבד. את השיחה בטלגרם רואה גם הפונה", "מחיקת השיחה בטלגרם. ב-Make נמחק בתום תקופת השמירה של המסלול"], ["מזהה השיחה (Chat ID)", "נוצר בטלגרם", "היסטוריית ההרצות ב-Make. אינו נרשם בגיליון", "אני בלבד", "נמחק ב-Make בתום תקופת השמירה של המסלול"]], "note": "הפונה לא מסר את מזהה השיחה ואינו רואה אותו, אבל המזהה מצביע על חשבון הטלגרם שלו.", "doc": ["שם פרטי מפרופיל הטלגרם, תוכן ההודעה, מועד ההודעה ומזהה השיחה. הבוט אינו מבקש פרטים אישיים, אבל כל מה שנכתב בהודעה נרשם", "כדי לענות על שאלות של בתי עסק על פתיחת ספק אינטרנט, ולתעד את ההודעות שהתקבלו", "לשונית \"בוט טלגרם\" ב-Google Sheets, היסטוריית ההרצות ב-Make, והשיחה בטלגרם", "בעלת החשבון בלבד. אין משתמשים נוספים", "בכתובת הדואר שמופיעה בדף הנחיתה: shlomit.bardugo@gmail.com", "הכלי Claude, במודול Anthropic Claude בתוך Make. נשלחים אליו נוסח ההודעה ומסמך הידע, בלי שם הפונה ובלי מזהה השיחה. כל תשובה מסתיימת בשורה \"מענה אוטומטי מבוסס AI\""]}];
+const DH=['איזה מידע ייאסף','למה הוא נאסף','איפה הוא יישמר','מי יוכל להגיע אליו','איך פונים אלינו','אילו כלי בינה מלאכותית'];
+const DI=['M4 6h16 M4 12h16 M4 18h10','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 8v5 M12 16v.5','M4 7h16v12H4z M4 7l2-3h12l2 3','M6 11V8a6 6 0 0 1 12 0v3 M5 11h14v10H5z','M4 6h16v12H4z M4 7l8 6 8-6','M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z'];
+const DC=[['#364FC7','#EEF2FF'],['#1971C2','#E7F5FF'],['#4263EB','#EDF2FF'],['#2B8A3E','#EBFBEE'],['#0C8599','#E3FAFC'],['#5F3DC4','#F3F0FF']];
+const e=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sv=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const tb=document.getElementById('stb'),sp=document.getElementById('sp');
+tb.innerHTML=SEC.map((x,i)=>`<button type="button" role="tab" data-i="${i}" aria-selected="${i===0}"><i>${i+1}</i>${e(x.t)}</button>`).join('');
+function go(i){const x=SEC[i];tb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));
+sp.innerHTML=`<h3 class="st">תרחיש ${i+1}: ${e(x.t)}</h3><p class="ss">התרחיש ב-Make: ${e(x.s)}</p>
+<h4 class="sh">הטבלה</h4><div class="stw"><table><thead><tr><th>המידע</th><th>המקור</th><th>המקום</th><th>הגישה</th><th>המחיקה</th></tr></thead><tbody>${x.rows.map(r=>`<tr><td>${e(r[0])}</td><td data-l="המקור">${e(r[1])}</td><td data-l="המקום">${e(r[2])}</td><td class="acc" data-l="הגישה">${e(r[3])}</td><td data-l="המחיקה">${e(r[4])}</td></tr>`).join('')}</tbody></table></div>
+<div class="snote">${sv('M12 3l10 18H2z M12 10v4 M12 17v.5')}<p>${e(x.note)}</p></div>
+<h4 class="sh">המסמך</h4><div class="sdg">${x.doc.map((d,k)=>`<div class="sdc${k===5?' ai':''}" style="--c:${DC[k][0]};--b:${DC[k][1]}"><div class="hd"><span class="ic">${sv(DI[k])}</span><b>${DH[k]}</b></div><p>${e(d)}</p></div>`).join('')}</div>`}
+tb.addEventListener('click',ev=>{const b=ev.target.closest('button[data-i]');if(b)go(+b.dataset.i)});
+tb.addEventListener('keydown',ev=>{if(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight')return;const bs=[...tb.querySelectorAll('button')];let k=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');k=(k+(ev.key==='ArrowLeft'?1:-1)+bs.length)%bs.length;go(k);bs[k].focus()});
+go(0)})();
 </script>
 </body>
 </html>
